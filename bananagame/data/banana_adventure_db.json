@@ -234,21 +234,246 @@
       "nickname": "Sheromi Inthiran",
       "avatar": "🍌",
       "email": "sheromiinthiran@gmail.com",
-      "totalPoints": 0,
-      "xp": 0,
-      "level": 1,
-      "levelName": "Banana Beginner",
-      "completedGames": 0,
-      "correctAnswers": 0,
-      "streak": 0,
-      "highestStreak": 0,
+      "totalPoints": 1750,
+      "xp": 1750,
+      "level": 4,
+      "levelName": "Banana Champion",
+      "completedGames": 14,
+      "correctAnswers": 11,
+      "streak": 5,
+      "highestStreak": 5,
       "bestScore": 0,
-      "achievements": [],
+      "achievements": [
+        {
+          "id": "first_victory",
+          "title": "First Victory",
+          "description": "Solve your very first banana puzzle.",
+          "unlockedAt": "2026-11-24T09:23:49.227Z"
+        },
+        {
+          "id": "first_100_pts",
+          "title": "First 100 Points",
+          "description": "Reach 100 total banana points.",
+          "unlockedAt": "2026-11-24T09:23:49.227Z"
+        },
+        {
+          "id": "daily_champion",
+          "title": "Daily Champion",
+          "description": "Complete today’s magical Daily Jungle Quest.",
+          "unlockedAt": "2026-11-24T09:23:49.244Z"
+        },
+        {
+          "id": "five_correct",
+          "title": "5 Correct Answers",
+          "description": "Successfully solve 5 banana math puzzles.",
+          "unlockedAt": "2026-11-24T09:41:10.139Z"
+        },
+        {
+          "id": "ten_games",
+          "title": "10 Games Completed",
+          "description": "Play and complete 10 games.",
+          "unlockedAt": "2026-11-30T04:47:29.017Z"
+        },
+        {
+          "id": "perfect_streak",
+          "title": "Perfect Streak",
+          "description": "Answer 5 puzzles correctly in a row.",
+          "unlockedAt": "2026-11-30T07:29:00.508Z"
+        }
+      ],
       "dailyChallenge": {
-        "lastCompletedDate": "",
-        "streak": 0
+        "lastCompletedDate": "2026-11-30",
+        "streak": 2
       },
-      "history": [],
+      "history": [
+        {
+          "id": "hist_1796023740508_hgg3",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tb7bd67b8c2cf5e6dd9edf7de1bn91.png",
+          "userAnswer": 1,
+          "solution": 1,
+          "isCorrect": true,
+          "pointsAwarded": 225,
+          "level": "easy",
+          "timeTaken": 59,
+          "timestamp": "2026-11-30T07:29:00.508Z"
+        },
+        {
+          "id": "hist_1796022914761_mn8m",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/t85ee59c5f888904a2ebc55a537n22.png",
+          "userAnswer": 2,
+          "solution": 2,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 14,
+          "timestamp": "2026-11-30T07:15:14.761Z"
+        },
+        {
+          "id": "hist_1796014198598_7yy2",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/taf2651a056aa26c26192689937n113.png",
+          "userAnswer": 3,
+          "solution": 3,
+          "isCorrect": true,
+          "pointsAwarded": 175,
+          "level": "easy",
+          "timeTaken": 132,
+          "timestamp": "2026-11-30T04:49:58.598Z"
+        },
+        {
+          "id": "hist_1796014058949_kb31",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/taea7aa2579caf28504225923c5n48.png",
+          "userAnswer": 8,
+          "solution": 8,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 8,
+          "timestamp": "2026-11-30T04:47:38.949Z"
+        },
+        {
+          "id": "hist_1796014049017_wzti",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tad7dd73ee0e4fe1034a83f05f2n123.png",
+          "userAnswer": 3,
+          "solution": 3,
+          "isCorrect": true,
+          "pointsAwarded": 100,
+          "level": "easy",
+          "timeTaken": 18,
+          "timestamp": "2026-11-30T04:47:29.017Z"
+        },
+        {
+          "id": "hist_1796014042921_ar8a",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tad7dd73ee0e4fe1034a83f05f2n123.png",
+          "userAnswer": 4,
+          "solution": 3,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 13,
+          "timestamp": "2026-11-30T04:47:22.921Z"
+        },
+        {
+          "id": "hist_1795513293410_lcen",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/teb0e443e42fffaebf88343ae62n16.png",
+          "userAnswer": 6,
+          "solution": 6,
+          "isCorrect": true,
+          "pointsAwarded": 100,
+          "level": "easy",
+          "timeTaken": 16,
+          "timestamp": "2026-11-24T09:41:33.410Z"
+        },
+        {
+          "id": "hist_1795513290471_01mw",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/teb0e443e42fffaebf88343ae62n16.png",
+          "userAnswer": 7,
+          "solution": 6,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 14,
+          "timestamp": "2026-11-24T09:41:30.471Z"
+        },
+        {
+          "id": "hist_1795513270139_yf2k",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tea4dca0e6f5369572767398690n105.png",
+          "userAnswer": 5,
+          "solution": 5,
+          "isCorrect": true,
+          "pointsAwarded": 100,
+          "level": "easy",
+          "timeTaken": 22,
+          "timestamp": "2026-11-24T09:41:10.139Z"
+        },
+        {
+          "id": "hist_1795513266612_mdzn",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tea4dca0e6f5369572767398690n105.png",
+          "userAnswer": 2,
+          "solution": 5,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 19,
+          "timestamp": "2026-11-24T09:41:06.612Z"
+        },
+        {
+          "id": "hist_1795512820928_1vja",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te8ea23ff8c84faa7e679bdbfb0n61.png",
+          "userAnswer": 7,
+          "solution": 1,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 16,
+          "timestamp": "2026-11-24T09:33:40.928Z"
+        },
+        {
+          "id": "hist_1795512727971_dm2r",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te7e5f16c26bea6df6f2379a7e7n31.png",
+          "userAnswer": 0,
+          "solution": 1,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 24,
+          "timestamp": "2026-11-24T09:32:07.971Z"
+        },
+        {
+          "id": "hist_1795512700506_1cxv",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te3ddfde2fa63216d10fb60d0edn90.png",
+          "userAnswer": 0,
+          "solution": 0,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 39,
+          "timestamp": "2026-11-24T09:31:40.506Z"
+        },
+        {
+          "id": "hist_1795512654511_zrzk",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te220a5ae4b48743784a1b79c2fn110.png",
+          "userAnswer": 0,
+          "solution": 0,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 25,
+          "timestamp": "2026-11-24T09:30:54.511Z"
+        },
+        {
+          "id": "hist_1795512527781_ovjs",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tde4a7bef40faff4194de5e6367n100.png",
+          "userAnswer": 7,
+          "solution": 0,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "easy",
+          "timeTaken": 4,
+          "timestamp": "2026-11-24T09:28:47.781Z"
+        },
+        {
+          "id": "hist_1795512509136_m6ry",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tda960504e718609d6c2f28d7c2n54.png",
+          "userAnswer": 4,
+          "solution": 4,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 64,
+          "timestamp": "2026-11-24T09:28:29.136Z"
+        },
+        {
+          "id": "hist_1795512229227_7bv0",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/td395b9299083da2761ad6bde27n117.png",
+          "userAnswer": 7,
+          "solution": 7,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "easy",
+          "timeTaken": 16,
+          "timestamp": "2026-11-24T09:23:49.227Z"
+        }
+      ],
       "sessions": [],
       "inventory": [
         "char_benny",
@@ -292,6 +517,50 @@
     },
     "sheromi_https://www.sanfoh.com/uob/banana/data/t27f21a4fa747ab5346ef03c14dn104.png": {
       "timestamp": 1794660084983,
+      "pointsAwarded": 225
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/td395b9299083da2761ad6bde27n117.png": {
+      "timestamp": 1795512229227,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/tda960504e718609d6c2f28d7c2n54.png": {
+      "timestamp": 1795512509136,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/te220a5ae4b48743784a1b79c2fn110.png": {
+      "timestamp": 1795512654511,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/te3ddfde2fa63216d10fb60d0edn90.png": {
+      "timestamp": 1795512700506,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/tea4dca0e6f5369572767398690n105.png": {
+      "timestamp": 1795513270139,
+      "pointsAwarded": 100
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/teb0e443e42fffaebf88343ae62n16.png": {
+      "timestamp": 1795513293410,
+      "pointsAwarded": 100
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/tad7dd73ee0e4fe1034a83f05f2n123.png": {
+      "timestamp": 1796014049017,
+      "pointsAwarded": 100
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/taea7aa2579caf28504225923c5n48.png": {
+      "timestamp": 1796014058949,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/taf2651a056aa26c26192689937n113.png": {
+      "timestamp": 1796014198598,
+      "pointsAwarded": 175
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/t85ee59c5f888904a2ebc55a537n22.png": {
+      "timestamp": 1796022914761,
+      "pointsAwarded": 125
+    },
+    "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/tb7bd67b8c2cf5e6dd9edf7de1bn91.png": {
+      "timestamp": 1796023740508,
       "pointsAwarded": 225
     }
   }

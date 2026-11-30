@@ -281,9 +281,7 @@ function bananaBackendPlugin() {
               const cached = activeQuestionCache.get(questionToken)
               resolvedSolution = cached.solution
               targetQuestionUrl = cached.questionUrl
-              // Invalidate token so it cannot be re-submitted
-              activeQuestionCache.delete(questionToken)
-            } else if (clientSolution !== undefined) {
+            } else if (clientSolution !== undefined && clientSolution !== null) {
               resolvedSolution = Number(clientSolution)
             }
 
@@ -292,6 +290,11 @@ function bananaBackendPlugin() {
             }
 
             const isCorrect = Number(submittedAnswer) === Number(resolvedSolution)
+
+            // Invalidate token ONLY when answered correctly (allows retry on wrong attempts!)
+            if (isCorrect && questionToken) {
+              activeQuestionCache.delete(questionToken)
+            }
 
             // Duplicate submission guard for point exploits
             const submissionKey = `${playerId}_${targetQuestionUrl || questionToken}`
@@ -325,6 +328,7 @@ function bananaBackendPlugin() {
               player.totalPoints = (player.totalPoints || 0) + pointsAwarded
               player.xp = (player.xp || 0) + pointsAwarded
               player.correctAnswers = (player.correctAnswers || 0) + 1
+              player.completedGames = (player.completedGames || 0) + 1
 
               // Mark question as processed
               db.processedSubmissions[submissionKey] = {
@@ -334,8 +338,6 @@ function bananaBackendPlugin() {
             } else if (!isCorrect) {
               player.streak = 0
             }
-
-            player.completedGames = (player.completedGames || 0) + 1
 
             // ---------------------------------------------------------
             // Check Achievements (All 8 achievements)

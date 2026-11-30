@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import DancingBanana from './DancingBanana'
+import GameInstructionsModal from './GameInstructionsModal'
 import { playTimerTick, playVictory } from '../utils/audio'
 
 export default function GamePlayScreen({
@@ -17,6 +18,8 @@ export default function GamePlayScreen({
   onSubmitAnswer,
   onNextQuestion,
   isAnswerSubmitted,
+  setIsAnswerSubmitted,
+  setGameStatus,
   onBackToDashboard,
   onCompleteSession,
   soundEnabled,
@@ -27,11 +30,14 @@ export default function GamePlayScreen({
   const [hintIndex, setHintIndex] = useState(0)
   const [showHint, setShowHint] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [showInstructions, setShowInstructions] = useState(false)
+  const [isGameOver, setIsGameOver] = useState(false)
+  const [gameOverReason, setGameOverReason] = useState('')
   const [lives, setLives] = useState(3)
   const [isImageZoomed, setIsImageZoomed] = useState(false)
 
-  // Timer states
-  const [timerSeconds, setTimerSeconds] = useState(level === 'hard' ? 45 : 0)
+  // Timer states (30-second countdown per puzzle)
+  const [timerSeconds, setTimerSeconds] = useState(30)
   const timerRef = useRef(null)
 
   // Session Statistics Tracking
@@ -51,37 +57,36 @@ export default function GamePlayScreen({
     'Try substituting numbers 1 through 9 to see which one balances the equation!',
   ]
 
-  // Timer Interval
+  // 30-Second Countdown Timer Interval
   useEffect(() => {
-    if (isPaused || isAnswerSubmitted || loadingQuestion || isSessionFinished) {
+    if (isPaused || showInstructions || isGameOver || (isAnswerSubmitted && gameStatus?.type === 'correct') || loadingQuestion || isSessionFinished) {
       clearInterval(timerRef.current)
       return
     }
 
     timerRef.current = setInterval(() => {
       setTimerSeconds((prev) => {
-        if (level === 'hard') {
-          if (prev <= 1) {
-            clearInterval(timerRef.current)
-            // Time up: auto-trigger wrong or timeout
-            return 0
-          }
-          if (prev <= 10 && prev > 1 && soundEnabled) {
-            playTimerTick(soundEnabled)
-          }
-          return prev - 1
+        if (prev <= 1) {
+          clearInterval(timerRef.current)
+          setIsGameOver(true)
+          setGameOverReason("Time's Up! ⏰ 30 seconds expired.")
+          if (onPlaySound) onPlaySound('wrong')
+          return 0
         }
-        return prev + 1
+        if (prev <= 6 && prev > 1 && soundEnabled) {
+          playTimerTick(soundEnabled)
+        }
+        return prev - 1
       })
     }, 1000)
 
     return () => clearInterval(timerRef.current)
-  }, [isPaused, isAnswerSubmitted, loadingQuestion, isSessionFinished, level, soundEnabled])
+  }, [isPaused, showInstructions, isGameOver, isAnswerSubmitted, loadingQuestion, isSessionFinished, soundEnabled])
 
-  // Reset timer on fresh question
+  // Reset 30s timer on fresh question
   useEffect(() => {
-    setTimerSeconds(level === 'hard' ? 45 : 0)
-  }, [currentQuestion, level])
+    setTimerSeconds(30)
+  }, [currentQuestion])
 
   // Update session stats when answer is submitted
   useEffect(() => {
@@ -94,7 +99,14 @@ export default function GamePlayScreen({
           totalPointsEarned: prev.totalPointsEarned + (lastPointsAwarded || 100),
         }))
       } else if (gameStatus.type === 'wrong') {
-        setLives((prev) => Math.max(0, prev - 1))
+        setLives((prev) => {
+          const next = Math.max(0, prev - 1)
+          if (next === 0) {
+            setIsGameOver(true)
+            setGameOverReason('Out of Hearts! 💔 You lost all 3 lives.')
+          }
+          return next
+        })
         setSessionStats((prev) => ({
           ...prev,
           roundsAttempted: prev.roundsAttempted + 1,
@@ -106,19 +118,39 @@ export default function GamePlayScreen({
 
   const handleKeypadPress = (digit) => {
     if (isAnswerSubmitted && gameStatus.type === 'correct') return
-    if (onPlaySound) onPlaySound('click')
+    if (onPlaySound) onPlaySound('keypad', digit)
     setUserAnswer(String(digit))
+
+    // When retrying after a wrong attempt, reset submitted state so the new choice can be verified cleanly!
+    if (isAnswerSubmitted && gameStatus.type === 'wrong') {
+      if (setIsAnswerSubmitted) setIsAnswerSubmitted(false)
+      if (setGameStatus) {
+        setGameStatus({
+          message: `Selected ${digit}. Tap CHECK ANSWER! 🍌`,
+          type: 'info',
+        })
+      }
+    }
   }
 
   const handleClearAnswer = () => {
     if (isAnswerSubmitted && gameStatus.type === 'correct') return
-    if (onPlaySound) onPlaySound('click')
+    if (onPlaySound) onPlaySound('pop')
     setUserAnswer('')
+    if (isAnswerSubmitted && gameStatus.type === 'wrong') {
+      if (setIsAnswerSubmitted) setIsAnswerSubmitted(false)
+      if (setGameStatus) {
+        setGameStatus({
+          message: 'Solve the banana equation to discover the missing value (0-9)!',
+          type: 'info',
+        })
+      }
+    }
   }
 
   const handleHintClick = () => {
     if (level === 'hard') return
-    if (onPlaySound) onPlaySound('click')
+    if (onPlaySound) onPlaySound('sparkle')
     setShowHint(true)
     setHintIndex((prev) => (prev + 1) % HINTS.length)
   }
@@ -153,12 +185,14 @@ export default function GamePlayScreen({
   const handleFormSubmit = (e) => {
     e.preventDefault()
     if (isAnswerSubmitted && gameStatus.type === 'correct') return
-    const timeTaken = level === 'hard' ? 45 - timerSeconds : timerSeconds
+    const timeTaken = 30 - timerSeconds
     onSubmitAnswer(userAnswer, timeTaken)
   }
 
   const handleRestartSession = () => {
     setIsSessionFinished(false)
+    setIsGameOver(false)
+    setGameOverReason('')
     setSessionStats({
       roundsAttempted: 0,
       correctCount: 0,
@@ -167,6 +201,7 @@ export default function GamePlayScreen({
       startTime: Date.now(),
     })
     setLives(3)
+    setTimerSeconds(30)
     onNextQuestion(true) // restart from round 1
   }
 
@@ -189,8 +224,20 @@ export default function GamePlayScreen({
               if (onPlaySound) onPlaySound('click')
               onBackToDashboard()
             }}
+            title="Return to Dashboard"
           >
             🏠 Dashboard
+          </button>
+          <button
+            type="button"
+            className="hud-btn hud-instructions-btn"
+            onClick={() => {
+              if (onPlaySound) onPlaySound('sparkle')
+              setShowInstructions(true)
+            }}
+            title="View Game Instructions & Rules"
+          >
+            📖 Instructions
           </button>
           <button
             type="button"
@@ -199,8 +246,20 @@ export default function GamePlayScreen({
               if (onPlaySound) onPlaySound('click')
               setIsPaused(true)
             }}
+            title="Pause game"
           >
             ⏸️ Pause
+          </button>
+          <button
+            type="button"
+            className="hud-btn hud-restart-btn"
+            onClick={() => {
+              if (onPlaySound) onPlaySound('boing')
+              handleRestartSession()
+            }}
+            title="Restart session from Round 1"
+          >
+            🔄 Restart
           </button>
         </div>
 
@@ -214,8 +273,8 @@ export default function GamePlayScreen({
             Round {round} / {maxRounds}
           </span>
 
-          <span className={`hud-timer-pill ${level === 'hard' && timerSeconds <= 10 ? 'timer-urgent' : ''}`}>
-            ⏱️ {formatTime(timerSeconds)}
+          <span className={`hud-timer-pill ${timerSeconds <= 8 ? 'timer-urgent' : ''}`} title="30-Second Countdown">
+            ⏱️ {timerSeconds}s
           </span>
 
           {/* Lives Indicator (3 Hearts) */}
@@ -272,7 +331,7 @@ export default function GamePlayScreen({
                     : 'dancing'
             }
             onTickle={() => {
-              if (onPlaySound) onPlaySound('click')
+              if (onPlaySound) onPlaySound('squeak')
             }}
           />
         </div>
@@ -358,9 +417,14 @@ export default function GamePlayScreen({
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => {
                   const isSelected = userAnswer === String(digit)
                   const isCorrectAnswer =
-                    isAnswerSubmitted && currentQuestion?.solution !== undefined && digit === currentQuestion?.solution
+                    isAnswerSubmitted &&
+                    gameStatus?.type === 'correct' &&
+                    currentQuestion?.solution !== undefined &&
+                    digit === currentQuestion?.solution
                   const isWrongAnswer =
-                    isAnswerSubmitted && isSelected && currentQuestion?.solution !== undefined && digit !== currentQuestion?.solution
+                    isAnswerSubmitted &&
+                    gameStatus?.type === 'wrong' &&
+                    isSelected
 
                   return (
                     <button
@@ -445,6 +509,39 @@ export default function GamePlayScreen({
               </button>
               <button
                 type="button"
+                className="instructions-pause-btn"
+                onClick={() => {
+                  if (onPlaySound) onPlaySound('sparkle')
+                  setShowInstructions(true)
+                }}
+              >
+                📖 How to Play & Rules
+              </button>
+              <button
+                type="button"
+                className="restart-pause-btn"
+                onClick={() => {
+                  if (onPlaySound) onPlaySound('boing')
+                  setIsPaused(false)
+                  handleRestartSession()
+                }}
+              >
+                🔄 Restart Game (Round 1)
+              </button>
+              <button
+                type="button"
+                className="gameover-trigger-btn"
+                onClick={() => {
+                  if (onPlaySound) onPlaySound('wrong')
+                  setIsPaused(false)
+                  setIsGameOver(true)
+                  setGameOverReason('Session Ended Early! 🏳️ Forfeited from pause menu.')
+                }}
+              >
+                💀 End Game (Game Over)
+              </button>
+              <button
+                type="button"
                 className="exit-to-dash-btn"
                 onClick={() => {
                   if (onPlaySound) onPlaySound('click')
@@ -518,6 +615,69 @@ export default function GamePlayScreen({
           </div>
         </div>
       )}
+
+      {/* -------------------------------------------------------------
+          GAME OVER MODAL (Out of Lives or Time Expired)
+      ------------------------------------------------------------- */}
+      {isGameOver && (
+        <div className="session-victory-overlay game-over-overlay" role="dialog" aria-modal="true">
+          <div className="session-victory-card game-over-card">
+            <div className="game-over-icon">💔 🍌</div>
+            <h2 className="game-over-title">GAME OVER</h2>
+            <p className="game-over-subtext">
+              {gameOverReason || 'Oh no! You ran out of chances in the jungle.'}
+            </p>
+
+            <div className="session-stats-breakdown">
+              <div className="victory-stat-item">
+                <span className="vstat-num">🍌 {score.toLocaleString()}</span>
+                <span className="vstat-lbl">Total Score</span>
+              </div>
+              <div className="victory-stat-item stat-amber">
+                <span className="vstat-num">⏱️ {30 - timerSeconds}s / 30s</span>
+                <span className="vstat-lbl">Time Elapsed</span>
+              </div>
+              <div className="victory-stat-item stat-green">
+                <span className="vstat-num">{sessionStats.correctCount} / {round}</span>
+                <span className="vstat-lbl">Puzzles Solved</span>
+              </div>
+              <div className="victory-stat-item stat-blue">
+                <span className="vstat-num">Round {round}</span>
+                <span className="vstat-lbl">Current Round</span>
+              </div>
+            </div>
+
+            <div className="session-actions-row">
+              <button
+                type="button"
+                className="victory-action-btn btn-again"
+                onClick={handleRestartSession}
+              >
+                🔄 Restart Game
+              </button>
+              <button
+                type="button"
+                className="victory-action-btn btn-dash"
+                onClick={() => {
+                  setIsGameOver(false)
+                  onBackToDashboard()
+                }}
+              >
+                🏠 Return to Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* -------------------------------------------------------------
+          GAME INSTRUCTIONS MODAL
+      ------------------------------------------------------------- */}
+      <GameInstructionsModal
+        isOpen={showInstructions}
+        onClose={() => setShowInstructions(false)}
+        onPlaySound={onPlaySound}
+      />
     </div>
   )
 }

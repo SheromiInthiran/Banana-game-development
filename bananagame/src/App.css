@@ -2851,6 +2851,46 @@ button, input {
   cursor: pointer;
   box-shadow: 0 5px 0 #2f2017;
 }
+.restart-pause-btn {
+  background: #f59e0b;
+  color: #ffffff;
+  border: 3px solid #2f2017;
+  border-radius: 18px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2f2017;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.restart-pause-btn:hover {
+  background: #d97706;
+  transform: translateY(-2px);
+}
+.gameover-trigger-btn {
+  background: #ef4444;
+  color: #ffffff;
+  border: 3px solid #2f2017;
+  border-radius: 18px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2f2017;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.gameover-trigger-btn:hover {
+  background: #dc2626;
+  transform: translateY(-2px);
+}
+.hud-restart-btn {
+  background: #fef08a !important;
+  color: #854d0e !important;
+}
+.hud-restart-btn:hover {
+  background: #fde047 !important;
+  transform: translateY(-2px);
+}
 .exit-to-dash-btn {
   background: #f1f5f9;
   border: 3px solid #2f2017;
@@ -4070,6 +4110,23 @@ button, input {
   margin: 4px 0 20px;
   font-size: 1rem;
   color: #64748b;
+  font-weight: 600;
+}
+.game-over-icon {
+  font-size: 3.6rem;
+  filter: drop-shadow(0 6px 12px rgba(220, 38, 38, 0.3));
+}
+.game-over-title {
+  margin: 6px 0 0;
+  font-size: 2.2rem !important;
+  font-weight: 900 !important;
+  color: #dc2626 !important;
+  letter-spacing: 1px;
+}
+.game-over-subtext {
+  margin: 6px 0 20px;
+  font-size: 1.05rem;
+  color: #7f1d1d;
   font-weight: 600;
 }
 .session-stats-breakdown {
@@ -5300,3 +5357,474 @@ button, input {
   font-family: monospace;
   color: #713f12;
 }
+
+/* Sound & Music Controls */
+.login-music-control {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sound-main-toggle-btn {
+  background: #ffffff;
+  border: 2.5px solid #2f2017;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #2f2017;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #2f2017;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.sound-main-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #2f2017;
+}
+.sound-main-toggle-btn.sound-off {
+  background: #fee2e2;
+  border-color: #991b1b;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #991b1b;
+}
+.login-music-button {
+  background: #ffffff;
+  border: 2.5px solid #2f2017;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #2f2017;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #2f2017;
+  transition: all 0.15s ease;
+}
+.login-music-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #2f2017;
+}
+
+/* ==========================================================================
+   GAME INSTRUCTIONS MODAL
+   ========================================================================== */
+.game-instructions-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 38, 28, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.game-instructions-card {
+  background: #ffffff;
+  border: 5px solid #2f2017;
+  border-radius: 32px;
+  max-width: 740px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 0 #2f2017, 0 24px 40px rgba(0,0,0,0.3);
+  animation: popInModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+}
+
+.instructions-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  background: #fffbeb;
+  border-bottom: 3px solid #2f2017;
+  position: relative;
+}
+
+.instructions-mascot {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.instructions-title-group {
+  flex: 1;
+}
+
+.instructions-badge {
+  display: inline-block;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 2px solid #2f2017;
+  letter-spacing: 0.5px;
+}
+
+.instructions-title-group h2 {
+  margin: 4px 0 2px;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #2f2017;
+}
+
+.instructions-title-group p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.instructions-close-btn {
+  background: #fee2e2;
+  border: 2.5px solid #2f2017;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #991b1b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+
+.instructions-close-btn:hover {
+  transform: scale(1.1);
+  background: #fca5a5;
+}
+
+.instructions-tabs-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #fef3c7;
+  border-bottom: 2px solid #2f2017;
+  overflow-x: auto;
+}
+
+.inst-tab-btn {
+  background: #ffffff;
+  border: 2px solid #2f2017;
+  border-radius: 16px;
+  padding: 7px 15px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #2f2017;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #2f2017;
+  transition: all 0.15s;
+}
+
+.inst-tab-btn.active-tab {
+  background: #22c55e;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #2f2017;
+}
+
+.instructions-body-pane {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pane-title {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #2f2017;
+}
+
+/* Steps Grid */
+.inst-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.inst-step-card {
+  background: #f8fafc;
+  border: 2.5px solid #2f2017;
+  border-radius: 20px;
+  padding: 16px;
+  position: relative;
+  box-shadow: 0 4px 0 #2f2017;
+}
+
+.inst-step-badge {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #ffd54f;
+  border: 2px solid #2f2017;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 2px 8px;
+}
+
+.inst-step-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.inst-step-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #2f2017;
+  font-weight: 900;
+}
+
+.inst-step-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+/* Rules Grid */
+.inst-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.inst-rule-box {
+  background: #f8fafc;
+  border: 2.5px solid #2f2017;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 0 #2f2017;
+}
+
+.rule-box-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rule-box-header h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #2f2017;
+}
+
+.inst-rule-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.inst-rule-box ul li {
+  margin-bottom: 5px;
+}
+
+/* Scoring Table */
+.inst-scoring-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.score-row-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f8fafc;
+  border: 2.5px solid #2f2017;
+  border-radius: 16px;
+  padding: 10px 16px;
+  box-shadow: 0 3px 0 #2f2017;
+}
+
+.s-badge {
+  font-size: 0.95rem;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 12px;
+  border: 2px solid #2f2017;
+  white-space: nowrap;
+}
+
+.badge-green { background: #bbf7d0; color: #14532d; }
+.badge-gold { background: #fef08a; color: #713f12; }
+.badge-amber { background: #fed7aa; color: #7c2d12; }
+.badge-purple { background: #e9d5ff; color: #581c87; }
+
+.s-desc strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #2f2017;
+}
+
+.s-desc small {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.difficulty-multipliers-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.diff-card-pill {
+  background: #ffffff;
+  border: 2.5px solid #2f2017;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 #2f2017;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diff-card-pill strong {
+  font-size: 0.92rem;
+  color: #2f2017;
+}
+
+.diff-card-pill span {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* Tips Grid */
+.inst-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tip-card {
+  background: #f8fafc;
+  border: 2px solid #2f2017;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 3px 0 #2f2017;
+}
+
+.tip-card h4 {
+  margin: 4px 0 4px;
+  font-size: 0.92rem;
+  color: #2f2017;
+  font-weight: 900;
+}
+
+.tip-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Footer Action */
+.instructions-footer {
+  padding: 14px 24px;
+  background: #fffbeb;
+  border-top: 3px solid #2f2017;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.instructions-gotit-btn {
+  background: #22c55e;
+  color: #ffffff;
+  border: 3px solid #2f2017;
+  border-radius: 20px;
+  padding: 10px 28px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2f2017;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.instructions-gotit-btn:hover {
+  transform: translateY(-2px);
+  background: #16a34a;
+  box-shadow: 0 7px 0 #2f2017;
+}
+
+/* HUD Button for Instructions */
+.hud-instructions-btn {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+}
+
+.hud-instructions-btn:hover {
+  background: #bae6fd !important;
+  transform: translateY(-2px);
+}
+
+.instructions-pause-btn {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 3px solid #2f2017;
+  border-radius: 18px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2f2017;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.instructions-pause-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+}
+
+.dash-instructions-btn {
+  background: #ffffff;
+  color: #2f2017;
+  border: 2.5px solid #2f2017;
+  border-radius: 16px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 0 #2f2017;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.dash-instructions-btn:hover {
+  transform: translateY(-2px);
+  background: #fef9c3;
+  box-shadow: 0 6px 0 #2f2017;
+}
+

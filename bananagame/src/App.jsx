@@ -15,6 +15,7 @@ import LevelUpModal from './components/LevelUpModal'
 import LoginMusicControl from './components/LoginMusicControl'
 import GoogleAuthModal from './components/GoogleAuthModal'
 import ThemeSelector from './components/ThemeSelector'
+import GameInstructionsModal from './components/GameInstructionsModal'
 import {
   getPlayerProfile,
   updatePlayerProfile,
@@ -36,6 +37,16 @@ import {
   playPointsDing,
   playLoginSuccess,
   playPointsBurst,
+  playBananaSqueak,
+  playCutePop,
+  playCuteNom,
+  playCuteSparkle,
+  playCuteBoing,
+  playCuteOops,
+  playCuteGiggle,
+  playCuteVictory,
+  playCutePurchase,
+  stopAllAudio,
 } from './utils/audio'
 import './App.css'
 
@@ -239,15 +250,16 @@ function App() {
   const [activeTab, setActiveTab] = useState('dashboard') // 'dashboard' | 'gameplay' | 'leaderboard' | 'achievements'
   const [isPlayIntroOpen, setIsPlayIntroOpen] = useState(false)
   const [isDailyModalOpen, setIsDailyModalOpen] = useState(false)
+  const [isInstructionsOpen, setIsInstructionsOpen] = useState(false)
   const [levelUpData, setLevelUpData] = useState({ isOpen: false, level: 1, levelName: '' })
 
-  // Audio & Settings State
+  // Audio & Settings State (Default to Muted/False as requested)
   const [soundEnabled, setSoundEnabled] = useState(() => {
     try {
       const saved = localStorage.getItem('banana_sound_enabled')
-      return saved !== null ? JSON.parse(saved) : true
+      return saved !== null ? JSON.parse(saved) : false
     } catch {
-      return true
+      return false
     }
   })
   const [reducedMotion, setReducedMotion] = useState(() => {
@@ -314,15 +326,29 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(getStoredSessionUser()))
   const [sessionUser, setSessionUser] = useState(() => getStoredSessionUser())
 
-  // Sound Dispatcher
-  const triggerSound = (type) => {
+  // Sound Dispatcher (Cute Sound Effects Suite)
+  const triggerSound = (type, param) => {
     if (!soundEnabled) return
-    if (type === 'click') playClick(true)
-    else if (type === 'correct') playCorrect(true)
-    else if (type === 'wrong') playWrong(true)
+    if (type === 'click') playCutePop(null, true)
+    else if (type === 'pop' || type === 'keypad') playCutePop(param, true)
+    else if (type === 'squeak') playBananaSqueak(true)
+    else if (type === 'giggle') playCuteGiggle(true)
+    else if (type === 'nom' || type === 'munch') playCuteNom(true)
+    else if (type === 'sparkle') playCuteSparkle(true)
+    else if (type === 'boing') playCuteBoing(true)
+    else if (type === 'correct') {
+      playCuteNom(true)
+      setTimeout(() => playCuteSparkle(true), 80)
+    }
+    else if (type === 'wrong') playCuteOops(true)
     else if (type === 'levelup') playLevelUp(true)
-    else if (type === 'achievement') playAchievement(true)
+    else if (type === 'achievement') {
+      playBananaSqueak(true)
+      setTimeout(() => playCuteSparkle(true), 100)
+    }
     else if (type === 'points') playPointsDing(true)
+    else if (type === 'victory') playCuteVictory(true)
+    else if (type === 'purchase') playCutePurchase(true)
   }
 
   // Load and synchronize player data
@@ -382,9 +408,16 @@ function App() {
     }
   }, [isLoggedIn, sessionUser])
 
-  // Save Settings
+  // Save Settings & ensure all audio halts immediately when muted
   useEffect(() => {
-    localStorage.setItem('banana_sound_enabled', JSON.stringify(soundEnabled))
+    try {
+      localStorage.setItem('banana_sound_enabled', JSON.stringify(soundEnabled))
+      if (!soundEnabled) {
+        stopAllAudio()
+      }
+    } catch (e) {
+      console.warn('Audio settings error:', e)
+    }
   }, [soundEnabled])
 
   useEffect(() => {
@@ -474,6 +507,12 @@ function App() {
     setLastPointsAwarded(result.pointsAwarded || 0)
 
     if (result.isCorrect) {
+      if (result.solution !== undefined && result.solution !== null) {
+        setCurrentQuestion((prev) => ({
+          ...prev,
+          solution: Number(result.solution),
+        }))
+      }
       triggerSound('correct')
       triggerSound('points')
       playPointsBurst(soundEnabled)
@@ -1069,7 +1108,7 @@ function App() {
       >
         <JungleWorld mousePos={mousePos} />
         <ConfettiEffect active={showConfetti} />
-        <LoginMusicControl />
+        <LoginMusicControl soundEnabled={soundEnabled} setSoundEnabled={setSoundEnabled} />
         <div className="login-theme-picker-corner">
           <ThemeSelector
             currentTheme={currentTheme}
@@ -1083,8 +1122,10 @@ function App() {
             <DancingBanana
               mood={mascotMood}
               onTickle={() => {
-                triggerSound('click')
+                triggerSound('squeak')
                 setShowConfetti(true)
+                setMascotMood('celebrating')
+                setTimeout(() => setMascotMood('dancing'), 1300)
               }}
             />
           </div>
@@ -1208,6 +1249,17 @@ function App() {
           >
             <span>👤 Profile</span>
           </button>
+          <button
+            type="button"
+            className="nav-pill-btn"
+            onClick={() => {
+              triggerSound('sparkle')
+              setIsInstructionsOpen(true)
+            }}
+            title="Read Complete Game Rules & Instructions"
+          >
+            <span>📖 Rules</span>
+          </button>
         </nav>
 
         {/* User Stats & Logout */}
@@ -1242,6 +1294,7 @@ function App() {
             playerProfile={playerProfile}
             onOpenPlayModal={() => setIsPlayIntroOpen(true)}
             onOpenDailyModal={() => setIsDailyModalOpen(true)}
+            onOpenInstructions={() => setIsInstructionsOpen(true)}
             onNavigateTab={(tab) => {
               triggerSound('click')
               setActiveTab(tab)
@@ -1283,6 +1336,8 @@ function App() {
               }
             }}
             isAnswerSubmitted={isAnswerSubmitted}
+            setIsAnswerSubmitted={setIsAnswerSubmitted}
+            setGameStatus={setGameStatus}
             onBackToDashboard={() => setActiveTab('dashboard')}
             onCompleteSession={handleCompleteSession}
             soundEnabled={soundEnabled}
@@ -1353,6 +1408,12 @@ function App() {
         onClose={() => setLevelUpData({ isOpen: false, level: 1, levelName: '' })}
         newLevel={levelUpData.level}
         newLevelName={levelUpData.levelName}
+        onPlaySound={triggerSound}
+      />
+
+      <GameInstructionsModal
+        isOpen={isInstructionsOpen}
+        onClose={() => setIsInstructionsOpen(false)}
         onPlaySound={triggerSound}
       />
     </main>
