@@ -110,11 +110,11 @@ export default function GameInstructionsModal({ isOpen, onClose, onPlaySound }) 
 
           {activeCategory === 'timerlives' && (
             <div className="inst-section fade-in">
-              <h3 className="pane-title">⏱️ 30s Timer, ❤️ Lives & 💀 Game Over</h3>
-              <div className="inst-rules-grid">
-                <div className="inst-rule-box rule-timer">
-                  <div className="rule-box-header">
-                    <span className="rule-icon">⏱️</span>
+              <h3 className="pane-title">⏱️ 30s Countdown, ❤️ Hearts & 💀 Game Over</h3>
+              <div className="inst-mechanics-grid">
+                <div className="inst-mechanic-box box-timer">
+                  <div className="mechanic-box-header">
+                    <span className="mechanic-icon">⏱️</span>
                     <h4>30-Second Countdown Timer</h4>
                   </div>
                   <ul>
@@ -124,9 +124,9 @@ export default function GameInstructionsModal({ isOpen, onClose, onPlaySound }) 
                   </ul>
                 </div>
 
-                <div className="inst-rule-box rule-lives">
-                  <div className="rule-box-header">
-                    <span className="rule-icon">❤️</span>
+                <div className="inst-mechanic-box box-lives">
+                  <div className="mechanic-box-header">
+                    <span className="mechanic-icon">❤️</span>
                     <h4>3 Hearts / Lives System</h4>
                   </div>
                   <ul>
@@ -136,9 +136,9 @@ export default function GameInstructionsModal({ isOpen, onClose, onPlaySound }) 
                   </ul>
                 </div>
 
-                <div className="inst-rule-box rule-gameover">
-                  <div className="rule-box-header">
-                    <span className="rule-icon">💀</span>
+                <div className="inst-mechanic-box box-gameover">
+                  <div className="mechanic-box-header">
+                    <span className="mechanic-icon">💀</span>
                     <h4>Game Over Conditions</h4>
                   </div>
                   <ul>
@@ -148,9 +148,9 @@ export default function GameInstructionsModal({ isOpen, onClose, onPlaySound }) 
                   </ul>
                 </div>
 
-                <div className="inst-rule-box rule-restart">
-                  <div className="rule-box-header">
-                    <span className="rule-icon">🔄</span>
+                <div className="inst-mechanic-box box-restart">
+                  <div className="mechanic-box-header">
+                    <span className="mechanic-icon">🔄</span>
                     <h4>Instant Restart Button</h4>
                   </div>
                   <ul>

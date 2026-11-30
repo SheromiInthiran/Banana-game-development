@@ -74,13 +74,19 @@ export default function DashboardView({
         <div className="welcome-text-col">
           <div className="welcome-tag">🌴 BANANA ADVENTURE PLATFORM 🌴</div>
           <h2 className="welcome-greeting">
-            Welcome back, {playerProfile?.nickname || 'Jungle Explorer'}! {playerProfile?.avatar || '🍌'}
+            {playerProfile?.isGuest || playerProfile?.id?.startsWith('guest_')
+              ? `Welcome, ${playerProfile?.nickname || 'Guest Explorer'}! 🎭`
+              : `Welcome back, ${playerProfile?.nickname || 'Jungle Explorer'}! ${playerProfile?.avatar || '🍌'}`}
           </h2>
           <p className="welcome-motto">
             Solve math puzzles, earn golden bananas, unlock cool hats & characters, and rise up the leaderboard!
           </p>
           <div className="quick-action-pills">
-            <span className="pill-badge pill-rank">🏆 Global Rank #{rank}</span>
+            {playerProfile?.isGuest || playerProfile?.id?.startsWith('guest_') ? (
+              <span className="pill-badge pill-guest">🎭 Guest Mode (Unranked)</span>
+            ) : (
+              <span className="pill-badge pill-rank">🏆 Global Rank #{rank}</span>
+            )}
             <span className="pill-badge pill-lvl">
               {levelInfo.icon} Level {levelInfo.level}: {levelInfo.levelName}
             </span>
@@ -105,20 +111,6 @@ export default function DashboardView({
               <small>Easy • Medium • Hard</small>
             </div>
             <span className="play-arrow">➡️</span>
-          </button>
-
-          <button
-            type="button"
-            className="dash-instructions-btn"
-            onClick={() => {
-              if (onPlaySound) onPlaySound('sparkle')
-              if (onOpenInstructions) onOpenInstructions()
-            }}
-            title="Read Complete Game Rules & Instructions"
-            style={{ marginTop: '10px' }}
-          >
-            <span>📖</span>
-            <span>Game Instructions</span>
           </button>
         </div>
       </section>

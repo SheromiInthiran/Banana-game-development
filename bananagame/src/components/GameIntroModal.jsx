@@ -118,10 +118,10 @@ export default function GameIntroModal({
           </div>
         </div>
 
-        {/* 2. HOW TO PLAY & RULES */}
+        {/* 2. GAME INSTRUCTIONS */}
         <div className="how-to-play-section">
           <h3 className="section-title">
-            <span>📖</span> How to Play in 4 Simple Steps:
+            <span>📖</span> Game Instructions in 4 Steps:
           </h3>
           <div className="steps-grid">
             <div className="step-card">
