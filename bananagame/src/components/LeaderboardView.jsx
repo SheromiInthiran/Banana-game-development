@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getLeaderboard } from '../utils/apiService'
 
-export default function LeaderboardView({ currentUserId, onPlaySound }) {
+export default function LeaderboardView({ currentUserId, isGuestUser, onPlaySound }) {
   const [period, setPeriod] = useState('all-time')
   const [leaderboard, setLeaderboard] = useState([])
   const [loading, setLoading] = useState(true)
@@ -42,6 +42,19 @@ export default function LeaderboardView({ currentUserId, onPlaySound }) {
           <p>Compete in a friendly way with fellow jungle explorers around the globe!</p>
         </div>
       </div>
+
+      {/* Guest Mode Notice Banner */}
+      {(isGuestUser || currentUserId?.startsWith('guest_')) && (
+        <div className="guest-mode-banner">
+          <span className="guest-banner-icon">🎭</span>
+          <div className="guest-banner-text">
+            <strong>Guest Mode Active (Unranked)</strong>
+            <p>
+              You are playing as a guest explorer! Your scores, points, and achievements are not added to the public leaderboard. Log in or create an account to save your rank and compete globally!
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Time Filters */}
       <div className="leaderboard-period-tabs">

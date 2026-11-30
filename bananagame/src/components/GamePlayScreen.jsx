@@ -235,7 +235,7 @@ export default function GamePlayScreen({
               if (onPlaySound) onPlaySound('sparkle')
               setShowInstructions(true)
             }}
-            title="View Game Instructions & Rules"
+            title="View Game Instructions"
           >
             📖 Instructions
           </button>
@@ -515,7 +515,7 @@ export default function GamePlayScreen({
                   setShowInstructions(true)
                 }}
               >
-                📖 How to Play & Rules
+                📖 Game Instructions
               </button>
               <button
                 type="button"

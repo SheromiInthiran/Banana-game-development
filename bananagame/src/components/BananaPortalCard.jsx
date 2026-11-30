@@ -7,6 +7,7 @@ export default function BananaPortalCard({
   handleFieldChange,
   handleLogin,
   handleGoogleLogin,
+  handleGuestLogin,
   handleSignUp,
   handleForgotPassword,
   handleResetPassword,
@@ -335,6 +336,29 @@ export default function BananaPortalCard({
             </button>
           </div>
 
+          {/* Guest Mode Section */}
+          <div className="portal-guest-section">
+            <div className="portal-or-divider">
+              <span className="or-line" />
+              <span className="or-text">OR PLAY ANONYMOUSLY</span>
+              <span className="or-line" />
+            </div>
+
+            <button
+              type="button"
+              className="portal-guest-btn"
+              onClick={handleGuestLogin}
+              title="Play instantly without signing in (Scores not added to leaderboard)"
+            >
+              <span className="guest-btn-icon">🎭</span>
+              <div className="guest-btn-text">
+                <strong>Play as Guest Mode</strong>
+                <small>Instant play • No login required • Unranked</small>
+              </div>
+              <span className="guest-btn-arrow">➔</span>
+            </button>
+          </div>
+
           {/* Footer Helper */}
           <div className="portal-footer-tip">
             <span>First time in the jungle?</span>
@@ -503,6 +527,17 @@ export default function BananaPortalCard({
               onClick={() => setAuthView('login')}
             >
               <span>Back to Sign In</span>
+            </button>
+          </div>
+
+          <div className="portal-footer-tip">
+            <span>Just want to try?</span>
+            <button
+              type="button"
+              className="inline-action-link"
+              onClick={handleGuestLogin}
+            >
+              Play as Guest 🎭
             </button>
           </div>
         </form>

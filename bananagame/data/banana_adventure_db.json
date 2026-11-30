@@ -488,6 +488,76 @@
         "themes": "theme_jungle"
       },
       "createdAt": "2026-11-16T05:53:48.070Z"
+    },
+    "guest_9e7cq3": {
+      "id": "guest_9e7cq3",
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_9e7cq3@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-11-30T09:50:14.957Z"
+    },
+    "guest_w9u5at": {
+      "id": "guest_w9u5at",
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_w9u5at@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-11-30T09:52:45.975Z"
     }
   },
   "processedSubmissions": {

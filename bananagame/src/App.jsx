@@ -351,6 +351,17 @@ function App() {
     else if (type === 'purchase') playCutePurchase(true)
   }
 
+  // Automatically show Game Instructions once user logs in
+  useEffect(() => {
+    if (isLoggedIn) {
+      const shownInSession = sessionStorage.getItem('banana_instructions_shown')
+      if (!shownInSession) {
+        setIsInstructionsOpen(true)
+        sessionStorage.setItem('banana_instructions_shown', 'true')
+      }
+    }
+  }, [isLoggedIn])
+
   // Load and synchronize player data
   const loadPlayerData = async (user) => {
     if (!user) return
@@ -659,6 +670,8 @@ function App() {
         persistSessionUser(mfaData.pendingUser)
         setSessionUser(mfaData.pendingUser)
         setIsLoggedIn(true)
+        setIsInstructionsOpen(true)
+        sessionStorage.setItem('banana_instructions_shown', 'true')
         setMfaData(null)
       }, 850)
     } else {
@@ -844,6 +857,8 @@ function App() {
       persistSessionUser(matchedUser)
       setSessionUser(matchedUser)
       setIsLoggedIn(true)
+      setIsInstructionsOpen(true)
+      sessionStorage.setItem('banana_instructions_shown', 'true')
     }, 850)
   }
 
@@ -910,6 +925,27 @@ function App() {
 
     // Fallback only if no Google client ID is configured
     setIsGoogleModalOpen(true)
+  }
+
+  // Handle Guest Login (Instant play without credentials, excluded from public leaderboard)
+  const handleGuestLogin = () => {
+    triggerSound('boing')
+    const guestId = `guest_${Math.random().toString(36).slice(2, 8)}`
+    const guestUser = {
+      name: 'Guest Explorer',
+      username: guestId,
+      email: `${guestId}@banana.local`,
+      isGuest: true,
+      provider: 'guest',
+      avatar: '🎭',
+    }
+
+    persistSessionUser(guestUser)
+    setSessionUser(guestUser)
+    setIsLoggedIn(true)
+    setIsInstructionsOpen(true)
+    sessionStorage.setItem('banana_instructions_shown', 'true')
+    setAuthMessage({ type: '', text: '' })
   }
 
   const handleSignUp = (event) => {
@@ -1069,7 +1105,9 @@ function App() {
   const handleLogout = () => {
     triggerSound('click')
     persistSessionUser(null)
+    sessionStorage.removeItem('banana_instructions_shown')
     setIsLoggedIn(false)
+    setIsInstructionsOpen(false)
     setSessionUser(null)
     setPlayerProfile(null)
     setActiveTab('dashboard')
@@ -1138,6 +1176,7 @@ function App() {
               handleFieldChange={handleFieldChange}
               handleLogin={handleLogin}
               handleGoogleLogin={handleGoogleLogin}
+              handleGuestLogin={handleGuestLogin}
               handleSignUp={handleSignUp}
               handleForgotPassword={handleForgotPassword}
               handleResetPassword={handleResetPassword}
@@ -1256,9 +1295,9 @@ function App() {
               triggerSound('sparkle')
               setIsInstructionsOpen(true)
             }}
-            title="Read Complete Game Rules & Instructions"
+            title="Read Game Instructions"
           >
-            <span>📖 Rules</span>
+            <span>📖 Instructions</span>
           </button>
         </nav>
 
@@ -1269,20 +1308,20 @@ function App() {
             onSelectTheme={handleThemeChange}
             onPlaySound={triggerSound}
           />
-          <div className="nav-user-chip" onClick={() => setActiveTab('profile')} style={{ cursor: 'pointer' }} title="View Profile">
-            <span className="user-avatar-tag">{playerProfile?.avatar || '🍌'}</span>
+          <div className="nav-user-chip" onClick={() => setActiveTab('profile')} style={{ cursor: 'pointer' }} title={sessionUser?.isGuest ? 'Guest Mode (Unranked)' : 'View Profile'}>
+            <span className="user-avatar-tag">{sessionUser?.isGuest ? '🎭' : (playerProfile?.avatar || '🍌')}</span>
             <div className="user-text-tag">
-              <strong>{playerProfile?.nickname || 'Explorer'}</strong>
-              <small>🍌 {playerProfile?.totalPoints || 0} pts</small>
+              <strong>{sessionUser?.isGuest ? 'Guest Explorer' : (playerProfile?.nickname || 'Explorer')}</strong>
+              <small>{sessionUser?.isGuest ? '🎭 Guest Mode' : `🍌 ${playerProfile?.totalPoints || 0} pts`}</small>
             </div>
           </div>
           <button
             type="button"
             className="nav-logout-btn"
             onClick={handleLogout}
-            title="Log out"
+            title={sessionUser?.isGuest ? 'Exit Guest Mode' : 'Log out'}
           >
-            Logout
+            {sessionUser?.isGuest ? 'Exit Guest' : 'Logout'}
           </button>
         </div>
       </header>
@@ -1350,6 +1389,7 @@ function App() {
         {activeTab === 'leaderboard' && (
           <LeaderboardView
             currentUserId={playerId}
+            isGuestUser={Boolean(sessionUser?.isGuest || playerId.startsWith('guest_'))}
             onPlaySound={triggerSound}
           />
         )}

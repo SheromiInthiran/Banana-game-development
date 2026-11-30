@@ -64,7 +64,9 @@ export async function getLeaderboard(period = 'all-time') {
   }
 
   const db = getLocalDB()
-  const list = Object.values(db.players || {}).map((p, idx) => ({
+  const list = Object.values(db.players || {})
+    .filter((p) => !p.isGuest && !(p.id && String(p.id).startsWith('guest_')))
+    .map((p, idx) => ({
     id: p.id,
     rank: idx + 1,
     nickname: p.nickname || p.name || 'Jungle Explorer',
@@ -103,10 +105,12 @@ export async function getPlayerProfile(playerId) {
   const db = getLocalDB()
   let player = db.players[playerId]
   if (!player) {
+    const isGuest = Boolean(typeof playerId === 'string' && playerId.startsWith('guest_'))
     player = {
       id: playerId,
-      nickname: playerId.length > 2 ? playerId.charAt(0).toUpperCase() + playerId.slice(1) : 'Explorer',
-      avatar: '🍌',
+      isGuest,
+      nickname: isGuest ? 'Guest Explorer' : (playerId.length > 2 ? playerId.charAt(0).toUpperCase() + playerId.slice(1) : 'Explorer'),
+      avatar: isGuest ? '🎭' : '🍌',
       email: `${playerId}@banana.com`,
       totalPoints: 0,
       xp: 0,

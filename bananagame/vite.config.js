@@ -57,6 +57,7 @@ function getLevelInfo(xp = 0) {
 function ensurePlayerDefaults(playerId, existing = {}) {
   const defaults = {
     id: playerId,
+    isGuest: Boolean(existing.isGuest || (typeof playerId === 'string' && playerId.startsWith('guest_'))),
     nickname: existing.nickname || (playerId.length > 2 ? playerId.charAt(0).toUpperCase() + playerId.slice(1) : 'Explorer'),
     avatar: existing.avatar || '🍌',
     email: existing.email || `${playerId}@banana.com`,
@@ -130,7 +131,9 @@ function bananaBackendPlugin() {
         // -------------------------------------------------------------
         if (req.method === 'GET' && url.pathname === '/api/leaderboard') {
           const period = url.searchParams.get('period') || 'all-time'
-          const playersList = Object.values(db.players || {}).map((raw) => {
+          const playersList = Object.values(db.players || {})
+            .filter((raw) => !raw.isGuest && !(raw.id && String(raw.id).startsWith('guest_')))
+            .map((raw) => {
             const p = ensurePlayerDefaults(raw.id, raw)
             const { level, levelName } = getLevelInfo(p.xp || p.totalPoints || 0)
             const completed = p.completedGames || 0
