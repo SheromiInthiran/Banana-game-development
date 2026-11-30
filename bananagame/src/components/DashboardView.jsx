@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { calculateLevel } from '../utils/progression'
 import ThemeSelector from './ThemeSelector'
+import DancingBanana from './DancingBanana'
 
 const AVATAR_OPTIONS = ['🍌', '🐒', '🌴', '🐯', '🦁', '🐘', '🦜', '👑', '🐨', '🦊', '⭐', '✨']
 
@@ -8,6 +9,7 @@ export default function DashboardView({
   playerProfile,
   onOpenPlayModal,
   onOpenDailyModal,
+  onOpenInstructions,
   onNavigateTab,
   onUpdateProfile,
   onLogout,
@@ -60,8 +62,13 @@ export default function DashboardView({
       {/* 1. WELCOME SECTION WITH ANIMATED MASCOT */}
       <section className="dash-welcome-card">
         <div className="welcome-mascot-box">
-          <div className="welcome-mini-mascot">🍌</div>
-          <span className="welcome-mascot-name">Benny</span>
+          <DancingBanana
+            mood="dancing"
+            size="compact"
+            showSpeech={false}
+            onTickle={() => soundEnabled && onPlaySound && onPlaySound('squeak')}
+          />
+          <span className="welcome-mascot-name">Benny 🍌</span>
         </div>
 
         <div className="welcome-text-col">
@@ -98,6 +105,20 @@ export default function DashboardView({
               <small>Easy • Medium • Hard</small>
             </div>
             <span className="play-arrow">➡️</span>
+          </button>
+
+          <button
+            type="button"
+            className="dash-instructions-btn"
+            onClick={() => {
+              if (onPlaySound) onPlaySound('sparkle')
+              if (onOpenInstructions) onOpenInstructions()
+            }}
+            title="Read Complete Game Rules & Instructions"
+            style={{ marginTop: '10px' }}
+          >
+            <span>📖</span>
+            <span>Game Instructions</span>
           </button>
         </div>
       </section>
@@ -403,19 +424,60 @@ export default function DashboardView({
             <div className="settings-toggles-list">
               <label className="setting-toggle-row">
                 <div className="setting-text">
-                  <strong>Sound Effects (SFX)</strong>
-                  <small>Button clicks, correct chimes, points sound</small>
+                  <strong>Cute Sound Effects (SFX) 🎵</strong>
+                  <small>Bubble pops, Benny banana squeaks, nom-nom munch & sparkles</small>
                 </div>
                 <input
                   type="checkbox"
                   checked={soundEnabled}
                   onChange={(e) => {
                     setSoundEnabled(e.target.checked)
-                    if (onPlaySound && e.target.checked) onPlaySound('click')
+                    if (onPlaySound && e.target.checked) onPlaySound('squeak')
                   }}
                   className="toggle-switch-input"
                 />
               </label>
+
+              {soundEnabled && (
+                <div style={{ marginTop: '0.4rem', marginBottom: '0.8rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className="sound-preview-btn"
+                    onClick={() => onPlaySound && onPlaySound('squeak')}
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem', fontWeight: 600, borderRadius: '12px', border: '1px solid #ffd54f', background: '#fff9c4', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    title="Test Benny squeak"
+                  >
+                    🍌 Benny Squeak
+                  </button>
+                  <button
+                    type="button"
+                    className="sound-preview-btn"
+                    onClick={() => onPlaySound && onPlaySound('sparkle')}
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem', fontWeight: 600, borderRadius: '12px', border: '1px solid #a5d6a7', background: '#e8f5e9', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    title="Test sparkle fairy dust"
+                  >
+                    ✨ Fairy Sparkle
+                  </button>
+                  <button
+                    type="button"
+                    className="sound-preview-btn"
+                    onClick={() => onPlaySound && onPlaySound('nom')}
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem', fontWeight: 600, borderRadius: '12px', border: '1px solid #ffcc80', background: '#fff3e0', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    title="Test cartoon munch"
+                  >
+                    😋 Nom-Nom
+                  </button>
+                  <button
+                    type="button"
+                    className="sound-preview-btn"
+                    onClick={() => onPlaySound && onPlaySound('boing')}
+                    style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem', fontWeight: 600, borderRadius: '12px', border: '1px solid #90caf9', background: '#e3f2fd', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                    title="Test spring boing"
+                  >
+                    🤸 Boing!
+                  </button>
+                </div>
+              )}
 
               <label className="setting-toggle-row">
                 <div className="setting-text">

@@ -132,9 +132,9 @@ export default function GameIntroModal({
             </div>
             <div className="step-card">
               <span className="step-num">2</span>
-              <span className="step-emoji">🧮</span>
-              <strong>Calculate the Number</strong>
-              <p>Deduce the missing number from 0 to 9.</p>
+              <span className="step-emoji">⏱️</span>
+              <strong>30s Countdown</strong>
+              <p>Deduce the missing number before the 30-second timer hits 0!</p>
             </div>
             <div className="step-card">
               <span className="step-num">3</span>

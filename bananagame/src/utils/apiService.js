@@ -192,8 +192,10 @@ export async function submitGameAnswer({
     if (res.ok) {
       return await res.json()
     }
-  } catch {
-    // Fallback calculation in case server is unreachable
+    const errText = await res.text().catch(() => '')
+    console.warn(`Game submit response not ok (${res.status}):`, errText)
+  } catch (err) {
+    console.warn('Game submit network error:', err)
   }
 
   const isCorrect = Number(submittedAnswer) === Number(solution)

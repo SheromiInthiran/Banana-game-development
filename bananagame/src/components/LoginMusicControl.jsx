@@ -1,13 +1,39 @@
 import { useEffect, useRef, useState } from 'react'
+import { playBananaSqueak } from '../utils/audio'
 
-export default function LoginMusicControl() {
+export default function LoginMusicControl({ soundEnabled, setSoundEnabled }) {
   const audioRef = useRef(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasError, setHasError] = useState(false)
 
+  // Pause audio on unmount
   useEffect(() => {
-    return () => audioRef.current?.pause()
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause()
+      }
+    }
   }, [])
+
+  // Force stop any playing music whenever sound is muted
+  useEffect(() => {
+    if (!soundEnabled && audioRef.current) {
+      audioRef.current.pause()
+      setIsPlaying(false)
+    }
+  }, [soundEnabled])
+
+  const toggleSound = () => {
+    if (setSoundEnabled) {
+      setSoundEnabled((prev) => {
+        const next = !prev
+        if (next) {
+          setTimeout(() => playBananaSqueak(true), 60)
+        }
+        return next
+      })
+    }
+  }
 
   const toggleMusic = async () => {
     const audio = audioRef.current
@@ -42,15 +68,30 @@ export default function LoginMusicControl() {
           setHasError(true)
         }}
       />
+
+      {/* Primary Mute / Unmute Button */}
       <button
         type="button"
-        className="login-music-button"
-        onClick={toggleMusic}
-        aria-pressed={isPlaying}
+        className={`sound-main-toggle-btn ${soundEnabled ? 'sound-on' : 'sound-off'}`}
+        onClick={toggleSound}
+        title={soundEnabled ? 'Click to Mute All Sound' : 'Click to Enable Sound'}
       >
-        {isPlaying ? '⏸ Pause music' : '🎵 Play music'}
+        {soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF (MUTED)'}
       </button>
-      {hasError && <span className="login-music-error" role="status">Music could not be loaded.</span>}
+
+      {/* Optional Music Button (Active only if sound is unmuted) */}
+      {soundEnabled && (
+        <button
+          type="button"
+          className="login-music-button"
+          onClick={toggleMusic}
+          aria-pressed={isPlaying}
+        >
+          {isPlaying ? '⏸ Pause music' : '🎵 Background music'}
+        </button>
+      )}
+
+      {hasError && <span className="login-music-error" role="status">Music unavailable</span>}
     </div>
   )
 }
