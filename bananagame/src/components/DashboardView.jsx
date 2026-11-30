@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { calculateLevel } from '../utils/progression'
 import ThemeSelector from './ThemeSelector'
+import DancingBanana from './DancingBanana'
 
 const AVATAR_OPTIONS = ['🍌', '🐒', '🌴', '🐯', '🦁', '🐘', '🦜', '👑', '🐨', '🦊', '⭐', '✨']
 
@@ -60,8 +61,13 @@ export default function DashboardView({
       {/* 1. WELCOME SECTION WITH ANIMATED MASCOT */}
       <section className="dash-welcome-card">
         <div className="welcome-mascot-box">
-          <div className="welcome-mini-mascot">🍌</div>
-          <span className="welcome-mascot-name">Benny</span>
+          <DancingBanana
+            mood="dancing"
+            size="compact"
+            showSpeech={false}
+            onTickle={() => onPlaySound && onPlaySound('achievement')}
+          />
+          <span className="welcome-mascot-name">Benny 🍌</span>
         </div>
 
         <div className="welcome-text-col">

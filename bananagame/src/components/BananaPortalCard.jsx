@@ -28,11 +28,13 @@ export default function BananaPortalCard({
   const [agreeRules, setAgreeRules] = useState(true)
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', ''])
   const [resendCountdown, setResendCountdown] = useState(30)
+  const [showCodeHint, setShowCodeHint] = useState(false)
 
   useEffect(() => {
     if (authView !== 'mfa') return undefined
     setOtpDigits(['', '', '', '', '', ''])
     setResendCountdown(30)
+    setShowCodeHint(false)
     const timer = setInterval(() => {
       setResendCountdown((prev) => (prev > 0 ? prev - 1 : 0))
     }, 1000)
@@ -671,6 +673,36 @@ export default function BananaPortalCard({
             >
               {resendCountdown > 0 ? `Resend in ${resendCountdown}s` : 'Resend Code 🔄'}
             </button>
+          </div>
+
+          {/* Backup Pin Helper if email is delayed in Spam */}
+          <div className="mfa-fallback-row">
+            <button
+              type="button"
+              className="mfa-fallback-toggle-btn"
+              onClick={() => setShowCodeHint(!showCodeHint)}
+            >
+              {showCodeHint
+                ? '🙈 Hide Backup PIN'
+                : '🔑 Email delayed or in Spam? Click to view PIN'}
+            </button>
+
+            {showCodeHint && mfaData?.code && (
+              <div className="mfa-backup-pin-box">
+                <div className="mfa-backup-pin-text">
+                  <span>Your 6-Digit PIN:</span>
+                  <strong>{mfaData.code}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="mfa-autofill-btn"
+                  onClick={() => fillOtpCode(mfaData.code)}
+                  title="Auto-fill this code into the boxes"
+                >
+                  Auto-fill ⚡
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="portal-actions">

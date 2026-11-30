@@ -4164,12 +4164,34 @@ button, input {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
 }
 .welcome-mini-mascot {
   font-size: 3.5rem;
   animation: miniBounceAnim 2s infinite ease-in-out;
   filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
+}
+
+/* Compact Dancing Banana for Dashboard */
+.dancing-banana-container.size-compact {
+  padding: 0;
+  margin: 0;
+}
+.dancing-banana-container.size-compact .banana-mascot-wrapper {
+  width: 90px;
+  max-width: 90px;
+}
+.dancing-banana-container.size-compact .banana-mascot-svg {
+  filter: drop-shadow(0 8px 16px rgba(180, 110, 0, 0.22));
+}
+.dancing-banana-container.size-compact .banana-speech-bubble,
+.dancing-banana-container.size-compact .mascot-stage-mound {
+  display: none !important;
+}
+.dancing-banana-container.size-compact .banana-ground-shadow {
+  opacity: 0.22;
 }
 .welcome-mascot-name {
   font-size: 0.8rem;
@@ -5234,4 +5256,47 @@ button, input {
   font-size: 0.9rem;
   font-weight: 800;
   color: #1e293b;
+}
+
+/* MFA Backup Pin Helper */
+.mfa-fallback-row {
+  margin: 10px 0 16px;
+  text-align: center;
+}
+.mfa-fallback-toggle-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.mfa-fallback-toggle-btn:hover {
+  color: #1d4ed8;
+}
+.mfa-backup-pin-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fefce8;
+  border: 1.5px dashed #eab308;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-top: 8px;
+  animation: fadeIn 0.2s ease;
+}
+.mfa-backup-pin-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #854d0e;
+}
+.mfa-backup-pin-text strong {
+  font-size: 1.15rem;
+  letter-spacing: 2.5px;
+  font-family: monospace;
+  color: #713f12;
 }
