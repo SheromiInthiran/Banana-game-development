@@ -35,10 +35,13 @@ body,
 #root {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   font-family: var(--font-game);
   color: var(--jungle-soil);
   overflow-x: hidden;
+  overflow-x: clip;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -54,13 +57,16 @@ input {
 
 .banana-game-shell {
   min-height: 100vh;
-  width: 100vw;
+  min-height: 100dvh;
+  width: 100%;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 30px 20px 40px;
-  overflow: hidden;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .jungle-world {
@@ -6261,7 +6267,7 @@ input {
 }
 
 /* ==========================================================================
-   14. REDUCED MOTION & RESPONSIVE RULES
+   14. REDUCED MOTION (Responsive breakpoints are placed at end of file)
    ========================================================================== */
 
 .reduced-motion-active *,
@@ -6270,144 +6276,6 @@ input {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
-}
-
-@media (max-width: 980px) {
-  .jungle-navbar {
-    flex-wrap: wrap;
-    padding: 10px 16px;
-  }
-
-  .nav-links-pills {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-
-  .dash-welcome-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .quick-action-pills {
-    justify-content: center;
-  }
-
-  .dash-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .dash-two-columns {
-    grid-template-columns: 1fr;
-  }
-
-  .gameplay-arena-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .arena-mascot-col {
-    display: none;
-  }
-
-  .achievements-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .level-cards-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .podium-wrapper {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .podium-gold {
-    transform: none;
-    width: 100%;
-  }
-
-  .podium-card {
-    width: 100%;
-  }
-
-  .avatar-studio-stage {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .session-stats-breakdown {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .platform-main-content {
-    padding: 14px 10px;
-  }
-
-  .welcome-greeting {
-    font-size: 1.5rem;
-  }
-
-  .dash-stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rankings-table-header,
-  .ranking-row {
-    grid-template-columns: 50px 1fr 90px;
-  }
-
-  .col-level,
-  .col-badges,
-  .col-accuracy {
-    display: none;
-  }
-
-  .game-intro-card {
-    padding: 24px 18px;
-  }
-
-  .steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .shop-header-banner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .shop-balance-pill {
-    width: 100%;
-    text-align: center;
-  }
-
-  .profile-hero-card {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .session-actions-row {
-    flex-direction: column;
-  }
-
-  .session-stats-breakdown {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ==========================================================================
@@ -8057,3 +7925,931 @@ input {
   border-color: #9333ea;
   box-shadow: 0 2px 0 #7e22ce;
 }
+
+/* ==========================================================================
+   18. COMPREHENSIVE MOBILE & RESPONSIVE DESIGN (TABLET, MOBILE, COMPACT)
+   Placed at the very end so breakpoints cleanly override every component
+   ========================================================================== */
+
+.banana-platform-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.stage-mascot-col,
+.stage-portal-col,
+.arena-puzzle-col {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  /* Login & Auth Stage */
+  .banana-game-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .stage-mascot-col,
+  .stage-portal-col {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .stage-mascot-col {
+    padding-top: 8px;
+  }
+
+  .banana-mascot-wrapper {
+    width: min(100%, 220px);
+    max-width: 220px;
+  }
+
+  /* Sticky Top Navbar */
+  .jungle-navbar {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  .nav-links-pills {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .nav-links-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pill-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Dashboard */
+  .dash-welcome-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .welcome-mascot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .quick-action-pills {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .welcome-play-cta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .big-play-btn {
+    width: 100%;
+    max-width: 420px;
+    justify-content: center;
+  }
+
+  .dash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-two-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Gameplay Arena */
+  .gameplay-arena-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arena-mascot-col {
+    display: none;
+  }
+
+  .gameplay-hud-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .hud-left,
+  .hud-center,
+  .hud-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Views & Modals */
+  .achievements-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .level-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .podium-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .podium-gold {
+    order: -1;
+    transform: none;
+    width: 100%;
+  }
+
+  .podium-card {
+    width: 100%;
+  }
+
+  .avatar-studio-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .session-stats-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro-header-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .intro-stats-preview {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Auth Shell: Stack top controls + mascot + card cleanly inside 100% viewport */
+  .banana-game-shell {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 12px 32px;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .platform-main-content {
+    padding: 12px 10px 32px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Login Top Controls: In-flow wrapped pills so Sound, Music & Theme NEVER collide or clip */
+  .login-music-control {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    z-index: 100;
+  }
+
+  .login-theme-picker-corner {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 110;
+  }
+
+  .sound-main-toggle-btn,
+  .login-music-button,
+  .theme-selector-trigger-btn {
+    padding: 5px 11px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .theme-dropdown-menu {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Mascot on Mobile Login */
+  .banana-game-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .stage-mascot-col {
+    padding-top: 4px;
+  }
+
+  .banana-mascot-wrapper {
+    width: min(100%, 155px);
+    max-width: 155px;
+  }
+
+  .banana-speech-bubble {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    max-width: 210px;
+  }
+
+  /* Login / Register / MFA Portal Card — strictly fit inside mobile viewport */
+  .banana-portal-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 26px 14px 20px;
+    border-radius: 26px;
+    border-width: 3.5px;
+    box-shadow: 0 10px 0 #1e130c, 0 16px 28px rgba(28, 55, 33, 0.24);
+  }
+
+  .portal-vine-corner,
+  .portal-crystal {
+    display: none;
+  }
+
+  .portal-crest.banana-crest {
+    top: -17px;
+    padding: 4px 12px;
+    gap: 5px;
+    border-width: 2.5px;
+    max-width: calc(100% - 16px);
+  }
+
+  .portal-crest.banana-crest .crest-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .portal-crest.banana-crest .crest-star {
+    font-size: 0.85rem;
+  }
+
+  /* Scale BANANA GAME brand header so it never overflows mobile width */
+  .brand-title-row {
+    gap: 6px;
+    max-width: 100%;
+    justify-content: center;
+  }
+
+  .title-banana-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .game-brand-title {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .jungle-adventure-tag {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .welcome-headline {
+    font-size: 1.35rem;
+  }
+
+  .welcome-subtext {
+    font-size: 0.84rem;
+  }
+
+  .portal-tabs-nav.banana-tabs-nav {
+    margin-bottom: 14px;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .tab-btn {
+    padding: 8px 6px;
+    font-size: 0.84rem;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  /* Keep 16px font size on mobile inputs to prevent iOS Safari auto-zoom */
+  .game-input.banana-input {
+    padding: 11px 14px;
+    font-size: 16px;
+    border-radius: 14px;
+  }
+
+  .portal-options-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0 14px;
+  }
+
+  .btn-primary.btn-banana-primary,
+  .btn-secondary {
+    padding: 12px 16px;
+    font-size: 0.94rem;
+  }
+
+  /* Guest Mode Button on Login */
+  .portal-guest-btn {
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+
+  .guest-btn-icon {
+    font-size: 1.35rem;
+  }
+
+  .guest-btn-text strong {
+    font-size: 0.88rem;
+  }
+
+  .guest-btn-text small {
+    font-size: 0.72rem;
+  }
+
+  /* MFA OTP Inputs & Boxes */
+  .mfa-otp-inputs-row {
+    gap: 5px;
+  }
+
+  .otp-digit-box {
+    width: 38px;
+    height: 46px;
+    font-size: 1.25rem;
+    border-radius: 10px;
+  }
+
+  .mfa-demo-code-tip,
+  .mfa-backup-pin-box {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .mfa-resend-row {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  /* Platform Navbar */
+  .jungle-navbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .nav-banana-icon {
+    font-size: 24px;
+  }
+
+  .nav-brand-title {
+    font-size: 1.12rem;
+  }
+
+  .nav-brand-tagline {
+    display: none;
+  }
+
+  .nav-links-pills {
+    padding: 4px;
+    gap: 4px;
+    border-radius: 16px;
+  }
+
+  .nav-pill-btn {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+  }
+
+  .nav-user-actions {
+    gap: 6px;
+  }
+
+  .nav-user-chip {
+    padding: 4px 8px;
+    border-radius: 14px;
+    gap: 6px;
+  }
+
+  .user-avatar-tag {
+    font-size: 18px;
+  }
+
+  .user-text-tag strong {
+    font-size: 0.8rem;
+  }
+
+  .user-text-tag small {
+    display: none;
+  }
+
+  .nav-logout-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+  }
+
+  /* Dashboard View */
+  .dash-welcome-card {
+    padding: 18px 14px;
+    border-radius: 22px;
+    gap: 14px;
+  }
+
+  .welcome-greeting {
+    font-size: 1.32rem;
+  }
+
+  .welcome-motto {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+
+  .quick-action-pills {
+    gap: 6px;
+  }
+
+  .pill-badge {
+    font-size: 0.74rem;
+    padding: 4px 9px;
+    border-radius: 10px;
+  }
+
+  .big-play-btn {
+    padding: 13px 16px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .dash-instructions-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 0.84rem;
+  }
+
+  .dash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dash-stat-card {
+    padding: 12px 10px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  /* Gameplay Arena & Touch Keypad */
+  .gameplay-screen-wrapper {
+    gap: 12px;
+  }
+
+  .gameplay-hud-bar {
+    padding: 8px 10px;
+    border-radius: 16px;
+    border-width: 2.5px;
+    gap: 6px;
+  }
+
+  .hud-btn,
+  .hud-restart-btn,
+  .gameover-trigger-btn {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+
+  .hud-level-pill,
+  .hud-round-pill,
+  .hud-stat-pill,
+  .hud-streak-pill,
+  .hud-timer-pill {
+    padding: 4px 9px;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+
+  .arena-puzzle-col {
+    padding: 14px 12px;
+    border-radius: 20px;
+    border-width: 3px;
+    gap: 12px;
+  }
+
+  .gameplay-status-pill {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    border-radius: 14px;
+  }
+
+  .gameplay-image-stage {
+    min-height: 180px;
+    border-radius: 16px;
+    border-width: 2.5px;
+  }
+
+  .main-puzzle-image {
+    max-height: 210px;
+  }
+
+  .keypad-header-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .keypad-prompt {
+    font-size: 0.88rem;
+  }
+
+  .keypad-buttons-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .arena-digit-btn {
+    padding: 11px 2px;
+    min-height: 46px;
+    font-size: 1.25rem;
+    border-radius: 12px;
+    border-width: 2.5px;
+  }
+
+  .answer-actions-bar {
+    flex-wrap: wrap;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  .answer-preview-chip {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .gameplay-hint-btn {
+    flex: 1 1 auto;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .gameplay-submit-btn,
+  .gameplay-next-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 1.05rem;
+  }
+
+  /* Game Instructions Modal */
+  .game-instructions-overlay {
+    padding: 10px;
+    overflow-y: auto;
+  }
+
+  .game-instructions-card {
+    border-radius: 22px;
+    border-width: 3.5px;
+    max-height: 92vh;
+    max-height: 92dvh;
+  }
+
+  .instructions-header {
+    padding: 14px 14px 10px;
+    gap: 10px;
+  }
+
+  .instructions-mascot {
+    width: 42px;
+    height: 42px;
+  }
+
+  .instructions-title-group h2 {
+    font-size: 1.12rem;
+  }
+
+  .instructions-title-group p {
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
+  .instructions-close-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .instructions-tabs-row {
+    padding: 8px 10px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .instructions-tabs-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .inst-tab-btn {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .instructions-body-pane {
+    padding: 14px 12px;
+  }
+
+  .pane-title {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+
+  .inst-steps-grid,
+  .inst-rules-grid,
+  .inst-mechanics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .inst-step-card,
+  .inst-rule-box,
+  .inst-mechanic-box {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .score-row-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .instructions-footer {
+    padding: 10px 12px;
+  }
+
+  .instructions-gotit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 11px;
+    font-size: 0.94rem;
+  }
+
+  /* Leaderboard View */
+  .leaderboard-header-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px 12px;
+    gap: 8px;
+    border-radius: 18px;
+  }
+
+  .leaderboard-period-tabs {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .period-tab-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  .guest-mode-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px 14px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .rankings-table-header,
+  .ranking-row {
+    grid-template-columns: 44px minmax(0, 1fr) 78px;
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+
+  .col-level,
+  .col-badges,
+  .col-accuracy {
+    display: none;
+  }
+
+  .my-ranking-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  /* Shop View */
+  .shop-header-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .shop-balance-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .shop-categories-nav {
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .shop-categories-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-category-tab {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+
+  .shop-items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  .shop-item-card {
+    padding: 12px 10px;
+    border-radius: 16px;
+  }
+
+  /* Profile & MFA Settings */
+  .profile-hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 14px;
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-edit-actions {
+    flex-direction: column;
+  }
+
+  .mfa-profile-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mfa-badge-active {
+    margin-left: 0;
+  }
+
+  /* All Modals (Intro, Daily, Level Up, Victory, Game Over, Pause, Google Auth) */
+  .game-intro-card,
+  .daily-challenge-card,
+  .levelup-card,
+  .session-victory-card,
+  .pause-modal-card,
+  .google-auth-card {
+    padding: 20px 16px 18px;
+    border-radius: 22px;
+    border-width: 3.5px;
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  .steps-grid,
+  .daily-perks-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .intro-title,
+  .daily-title,
+  .levelup-title,
+  .game-over-title,
+  .session-victory-card h2 {
+    font-size: 1.4rem !important;
+  }
+
+  .session-stats-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .session-actions-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .victory-action-btn,
+  .start-adventure-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .title-banana-icon {
+    font-size: 18px;
+  }
+
+  .game-brand-title {
+    font-size: 1.35rem;
+  }
+
+  .dash-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .keypad-buttons-grid {
+    gap: 4px;
+  }
+
+  .arena-digit-btn {
+    font-size: 1.1rem;
+    padding: 9px 1px;
+    min-height: 42px;
+  }
+
+  .otp-digit-box {
+    width: 34px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .welcome-headline {
+    font-size: 1.2rem;
+  }
+
+  .shop-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .instructions-mascot {
+    display: none;
+  }
+}
+
+
