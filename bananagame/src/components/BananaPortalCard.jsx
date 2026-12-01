@@ -199,7 +199,7 @@ export default function BananaPortalCard({
                 onChange={handleFieldChange('email')}
                 onFocus={() => onInputFocus('email')}
                 onBlur={onInputBlur}
-                placeholder="e.g. sheromi or name@example.com"
+                placeholder="name@example.com"
                 autoComplete="username"
                 className="game-input banana-input"
               />
