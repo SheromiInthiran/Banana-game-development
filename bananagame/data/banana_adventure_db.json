@@ -558,6 +558,42 @@
         "themes": "theme_jungle"
       },
       "createdAt": "2026-11-30T09:52:45.975Z"
+    },
+    "guest_yv7jgx": {
+      "id": "guest_yv7jgx",
+      "isGuest": true,
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_yv7jgx@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-11-30T09:58:27.384Z"
     }
   },
   "processedSubmissions": {
