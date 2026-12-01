@@ -594,6 +594,254 @@
         "themes": "theme_jungle"
       },
       "createdAt": "2026-11-30T09:58:27.384Z"
+    },
+    "guest_xnbkbf": {
+      "id": "guest_xnbkbf",
+      "isGuest": true,
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_xnbkbf@banana.local",
+      "totalPoints": 1062,
+      "xp": 1062,
+      "level": 3,
+      "levelName": "Banana Master",
+      "completedGames": 5,
+      "correctAnswers": 5,
+      "streak": 1,
+      "highestStreak": 4,
+      "bestScore": 912,
+      "achievements": [
+        {
+          "id": "first_victory",
+          "title": "First Victory",
+          "description": "Solve your very first banana puzzle.",
+          "unlockedAt": "2026-12-01T08:37:08.092Z"
+        },
+        {
+          "id": "first_100_pts",
+          "title": "First 100 Points",
+          "description": "Reach 100 total banana points.",
+          "unlockedAt": "2026-12-01T08:37:08.092Z"
+        },
+        {
+          "id": "daily_champion",
+          "title": "Daily Champion",
+          "description": "Complete today’s magical Daily Jungle Quest.",
+          "unlockedAt": "2026-12-01T08:37:08.110Z"
+        },
+        {
+          "id": "five_correct",
+          "title": "5 Correct Answers",
+          "description": "Successfully solve 5 banana math puzzles.",
+          "unlockedAt": "2026-12-01T08:38:56.434Z"
+        }
+      ],
+      "dailyChallenge": {
+        "lastCompletedDate": "2026-12-01",
+        "streak": 1
+      },
+      "history": [
+        {
+          "id": "hist_1796114336434_epvj",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tf0891d7e3b4ee609aaaf34c092n6.png",
+          "userAnswer": 6,
+          "solution": 6,
+          "isCorrect": true,
+          "pointsAwarded": 125,
+          "level": "medium",
+          "timeTaken": 21,
+          "timestamp": "2026-12-01T08:38:56.434Z"
+        },
+        {
+          "id": "hist_1796114326247_bzns",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tf0891d7e3b4ee609aaaf34c092n6.png",
+          "userAnswer": 4,
+          "solution": 6,
+          "isCorrect": false,
+          "pointsAwarded": 0,
+          "level": "medium",
+          "timeTaken": 12,
+          "timestamp": "2026-12-01T08:38:46.247Z"
+        },
+        {
+          "id": "hist_1796114312518_b29g",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tec1fb4a51ead18611ec28a2249n40.png",
+          "userAnswer": 0,
+          "solution": 0,
+          "isCorrect": true,
+          "pointsAwarded": 156,
+          "level": "medium",
+          "timeTaken": 23,
+          "timestamp": "2026-12-01T08:38:32.518Z"
+        },
+        {
+          "id": "hist_1796114278063_j8rd",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/tea4dca0e6f5369572767398690n105.png",
+          "userAnswer": 5,
+          "solution": 5,
+          "isCorrect": true,
+          "pointsAwarded": 219,
+          "level": "medium",
+          "timeTaken": 23,
+          "timestamp": "2026-12-01T08:37:58.063Z"
+        },
+        {
+          "id": "hist_1796114252653_0apc",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te8ea23ff8c84faa7e679bdbfb0n61.png",
+          "userAnswer": 1,
+          "solution": 1,
+          "isCorrect": true,
+          "pointsAwarded": 156,
+          "level": "medium",
+          "timeTaken": 17,
+          "timestamp": "2026-12-01T08:37:32.653Z"
+        },
+        {
+          "id": "hist_1796114228092_fkx1",
+          "questionUrl": "https://www.sanfoh.com/uob/banana/data/te7e5f16c26bea6df6f2379a7e7n31.png",
+          "userAnswer": 1,
+          "solution": 1,
+          "isCorrect": true,
+          "pointsAwarded": 156,
+          "level": "medium",
+          "timeTaken": 9,
+          "timestamp": "2026-12-01T08:37:08.092Z"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "sess_1796114337371",
+          "date": "2026-12-01T08:38:57.371Z",
+          "rounds": 5,
+          "correctAnswers": 5,
+          "incorrectAnswers": 1,
+          "accuracy": 100,
+          "pointsEarned": 912,
+          "durationSeconds": 120,
+          "level": "medium"
+        }
+      ],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-12-01T08:36:02.647Z"
+    },
+    "guest_33kfcf": {
+      "id": "guest_33kfcf",
+      "isGuest": true,
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_33kfcf@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-12-01T09:16:16.999Z"
+    },
+    "guest_sbbiz2": {
+      "id": "guest_sbbiz2",
+      "isGuest": true,
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_sbbiz2@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-12-01T09:27:13.700Z"
+    },
+    "guest_2p50r8": {
+      "id": "guest_2p50r8",
+      "isGuest": true,
+      "nickname": "Guest Explorer",
+      "avatar": "🍌",
+      "email": "guest_2p50r8@banana.local",
+      "totalPoints": 0,
+      "xp": 0,
+      "level": 1,
+      "levelName": "Banana Beginner",
+      "completedGames": 0,
+      "correctAnswers": 0,
+      "streak": 0,
+      "highestStreak": 0,
+      "bestScore": 0,
+      "achievements": [],
+      "dailyChallenge": {
+        "lastCompletedDate": "",
+        "streak": 0
+      },
+      "history": [],
+      "sessions": [],
+      "inventory": [
+        "char_benny",
+        "hat_none",
+        "glass_none",
+        "theme_jungle"
+      ],
+      "equipped": {
+        "characters": "char_benny",
+        "hats": "hat_none",
+        "glasses": "glass_none",
+        "themes": "theme_jungle"
+      },
+      "createdAt": "2026-12-01T18:57:42.680Z"
     }
   },
   "processedSubmissions": {
@@ -668,6 +916,26 @@
     "sheromiinthiran_https://www.sanfoh.com/uob/banana/data/tb7bd67b8c2cf5e6dd9edf7de1bn91.png": {
       "timestamp": 1796023740508,
       "pointsAwarded": 225
+    },
+    "guest_xnbkbf_https://www.sanfoh.com/uob/banana/data/te7e5f16c26bea6df6f2379a7e7n31.png": {
+      "timestamp": 1796114228092,
+      "pointsAwarded": 156
+    },
+    "guest_xnbkbf_https://www.sanfoh.com/uob/banana/data/te8ea23ff8c84faa7e679bdbfb0n61.png": {
+      "timestamp": 1796114252653,
+      "pointsAwarded": 156
+    },
+    "guest_xnbkbf_https://www.sanfoh.com/uob/banana/data/tea4dca0e6f5369572767398690n105.png": {
+      "timestamp": 1796114278063,
+      "pointsAwarded": 219
+    },
+    "guest_xnbkbf_https://www.sanfoh.com/uob/banana/data/tec1fb4a51ead18611ec28a2249n40.png": {
+      "timestamp": 1796114312518,
+      "pointsAwarded": 156
+    },
+    "guest_xnbkbf_https://www.sanfoh.com/uob/banana/data/tf0891d7e3b4ee609aaaf34c092n6.png": {
+      "timestamp": 1796114336434,
+      "pointsAwarded": 125
     }
   }
 }
