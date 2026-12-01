@@ -586,23 +586,6 @@ export default function BananaPortalCard({
       {/* 4. RESET PASSWORD FORM */}
       {authView === 'reset' && (
         <form className="portal-form" onSubmit={handleResetPassword}>
-          <div className="portal-info-box">
-            <p>
-              A secure reset link was generated for{' '}
-              <strong>{formData.resetEmail || 'your email'}</strong>.
-            </p>
-            {resetLink && (
-              <a
-                className="reset-magic-link"
-                href={resetLink}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {resetLink}
-              </a>
-            )}
-          </div>
-
           <div className="portal-field">
             <label className="field-label" htmlFor="reset-new-pwd">
               <span className="field-icon">🔑</span>
@@ -708,36 +691,6 @@ export default function BananaPortalCard({
             >
               {resendCountdown > 0 ? `Resend in ${resendCountdown}s` : 'Resend Code 🔄'}
             </button>
-          </div>
-
-          {/* Backup Pin Helper if email is delayed in Spam */}
-          <div className="mfa-fallback-row">
-            <button
-              type="button"
-              className="mfa-fallback-toggle-btn"
-              onClick={() => setShowCodeHint(!showCodeHint)}
-            >
-              {showCodeHint
-                ? '🙈 Hide Backup PIN'
-                : '🔑 Email delayed or in Spam? Click to view PIN'}
-            </button>
-
-            {showCodeHint && mfaData?.code && (
-              <div className="mfa-backup-pin-box">
-                <div className="mfa-backup-pin-text">
-                  <span>Your 6-Digit PIN:</span>
-                  <strong>{mfaData.code}</strong>
-                </div>
-                <button
-                  type="button"
-                  className="mfa-autofill-btn"
-                  onClick={() => fillOtpCode(mfaData.code)}
-                  title="Auto-fill this code into the boxes"
-                >
-                  Auto-fill ⚡
-                </button>
-              </div>
-            )}
           </div>
 
           <div className="portal-actions">

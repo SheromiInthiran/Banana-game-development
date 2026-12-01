@@ -1,11 +1,40 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import nodemailer from 'nodemailer'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DB_PATH = path.join(__dirname, 'data', 'banana_adventure_db.json')
+
+// Pooled Gmail SMTP transporter cache for fast (1-3s) OTP delivery
+let cachedTransporter = null
+let cachedTransporterKey = ''
+
+function getGmailTransporter() {
+  const env = loadEnv('development', __dirname, '')
+  const user = (env.GMAIL_USER || process.env.GMAIL_USER || '').trim()
+  const rawPass = (env.GMAIL_APP_PASSWORD || process.env.GMAIL_APP_PASSWORD || '').trim()
+  const pass = rawPass.replace(/\s+/g, '')
+
+  if (!user || !pass) {
+    return { transporter: null, user: '' }
+  }
+
+  const key = `${user}:${pass}`
+  if (!cachedTransporter || cachedTransporterKey !== key) {
+    cachedTransporter = nodemailer.createTransport({
+      service: 'gmail',
+      pool: true,
+      maxConnections: 3,
+      auth: { user, pass },
+    })
+    cachedTransporterKey = key
+  }
+
+  return { transporter: cachedTransporter, user }
+}
 
 // In-memory cache for Banana API questions (Server-side validation)
 // questionToken -> { questionUrl, solution, createdAt }
@@ -637,6 +666,63 @@ function bananaBackendPlugin() {
               saveDB(db)
             }
             return sendJSON({ success: true, player: db.players[id] })
+          })
+        }
+
+        // -------------------------------------------------------------
+        // 12. Fast Direct Gmail SMTP 2FA OTP Email (POST /api/auth/send-otp)
+        // -------------------------------------------------------------
+        if (req.method === 'POST' && url.pathname === '/api/auth/send-otp') {
+          return readBody(async (body) => {
+            const email = (body.email || '').trim()
+            const code = String(body.code || '').trim()
+            const name = (body.name || 'Explorer').trim()
+
+            if (!email || !code) {
+              return sendJSON({ success: false, error: 'Email and verification code are required.' }, 400)
+            }
+
+            const { transporter, user: senderEmail } = getGmailTransporter()
+            if (!transporter) {
+              return sendJSON(
+                {
+                  success: false,
+                  needsSetup: true,
+                  error: 'Fast Gmail SMTP not configured yet. Add GMAIL_APP_PASSWORD in .env.local.',
+                },
+                503,
+              )
+            }
+
+            try {
+              await transporter.sendMail({
+                from: `"Banana Adventure 🍌" <${senderEmail}>`,
+                to: email,
+                subject: `🍌 Banana Adventure Verification Code: ${code}`,
+                text: `Hello ${name}!\n\nYour 6-digit Banana Adventure 2-Step Verification code is: ${code}\n\nEnter this code on the login screen to enter the jungle!`,
+                html: `
+                  <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 480px; margin: 0 auto; background: #fffdf5; border: 3px solid #2f2017; border-radius: 20px; padding: 24px; color: #2f2017;">
+                    <h2 style="margin: 0 0 8px; text-align: center;">🍌 Banana Adventure</h2>
+                    <p style="margin: 0 0 16px; text-align: center; color: #5c4033;">Hello <strong>${name}</strong>! Use this 6-digit verification code to sign in:</p>
+                    <div style="background: #fef08a; border: 3px solid #2f2017; border-radius: 14px; padding: 16px; text-align: center; font-size: 32px; font-weight: 900; letter-spacing: 8px; color: #2f2017; margin-bottom: 16px;">
+                      ${code}
+                    </div>
+                    <p style="margin: 0; font-size: 13px; color: #64748b; text-align: center;">If you did not request this login, you can safely ignore this email.</p>
+                  </div>
+                `,
+              })
+
+              return sendJSON({ success: true, provider: 'gmail-smtp' })
+            } catch (err) {
+              console.error('Gmail SMTP send-otp error:', err)
+              return sendJSON(
+                {
+                  success: false,
+                  error: err?.message || 'Failed to send via Gmail SMTP.',
+                },
+                502,
+              )
+            }
           })
         }
 

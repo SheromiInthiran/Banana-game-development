@@ -584,35 +584,61 @@ function App() {
     loadPlayerData(sessionUser)
   }
 
-    // Dispatch MFA Security Code directly to user's real Gmail inbox
-    const sendMfaEmail = async (email, user) => {
-      const code = Math.floor(100000 + Math.random() * 900000).toString()
-      const mfaInfo = { email, code, pendingUser: user }
-      setMfaData(mfaInfo)
-        setAuthView('mfa')
+  // Dispatch MFA Security Code directly to user's real Gmail inbox
+  const sendMfaEmail = async (email, user) => {
+    const code = Math.floor(100000 + Math.random() * 900000).toString()
+    const mfaInfo = { email, code, pendingUser: user }
+    setMfaData(mfaInfo)
+    setAuthView('mfa')
     triggerSound('achievement')
 
     setAuthMessage({
-          type: 'info',
-          text: `⏳ Sending 6-digit verification code to your Gmail (${email})...`,
+      type: 'info',
+      text: `⏳ Sending 6-digit verification code to your Gmail (${email})...`,
     })
 
-    // Direct real email delivery to user's Gmail using FormSubmit
+    // 1. Primary: Fast direct Gmail SMTP via backend middleware (1-3 seconds)
+    try {
+      const smtpRes = await fetch('/api/auth/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          code,
+          name: user?.name || 'Explorer',
+        }),
+      })
+      const smtpData = await smtpRes.json().catch(() => ({}))
+      if (smtpRes.ok && smtpData.success) {
+        setAuthMessage({
+          type: 'success',
+          text: `⚡ Verification code sent instantly to ${email}! Check your Gmail inbox.`,
+        })
+        return
+      }
+      if (!smtpData.needsSetup && smtpData.error) {
+        console.warn('Gmail SMTP failed, falling back to FormSubmit:', smtpData.error)
+      }
+    } catch (smtpErr) {
+      console.warn('Local SMTP endpoint unavailable, falling back to FormSubmit:', smtpErr)
+    }
+
+    // 2. Fallback: Direct real email delivery using FormSubmit (if Gmail SMTP not configured)
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${email}`, {
-      method: 'POST',
+        method: 'POST',
         headers: {
-        'Content-Type': 'application/json',
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-      body: JSON.stringify({
-        _subject: `🍌 Your Banana Adventure 2-Step Verification Code: ${code}`,
-        _captcha: 'false',
-        _template: 'box',
-        'Verification Code': code,
-        'Account': email,
-        'Message': `Hello ${user?.name || 'Explorer'}! Your one-time verification PIN is: ${code}. Enter this code on the screen to access Banana Adventure.`,
-      }),
+        body: JSON.stringify({
+          _subject: `🍌 Your Banana Adventure 2-Step Verification Code: ${code}`,
+          _captcha: 'false',
+          _template: 'box',
+          'Verification Code': code,
+          'Account': email,
+          'Message': `Hello ${user?.name || 'Explorer'}! Your one-time verification PIN is: ${code}. Enter this code on the screen to access Banana Adventure.`,
+        }),
       })
 
       const data = await response.json().catch(() => ({}))
@@ -621,38 +647,38 @@ function App() {
           type: 'success',
           text: `📬 Verification code sent directly to your Gmail (${email})! Check your inbox.`,
         })
-          } else if (data.message && data.message.includes('Activation')) {
-            setAuthMessage({
-              type: 'info',
-              text: `📬 Check your Gmail (${email})! Click 'Activate Form' in the email from FormSubmit once, then click Resend Code.`,
-            })
-        } else {
-          setAuthMessage({
-            type: 'success',
-            text: `📬 Verification code sent to your Gmail (${email})! Check your inbox.`,
-          })
-        }
-      } catch (err) {
-        console.warn('Email dispatch via FormSubmit:', err)
-        // Fallback to Web3Forms if configured
-        if (HAS_REAL_EMAIL_SERVICE) {
-          fetch('https://api.web3forms.com/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              subject: `🍌 Banana Adventure Verification Code: ${code}`,
-              email: email,
-              message: `Your verification code is: ${code}`,
-            }),
-          }).catch((e) => console.error(e))
-        }
+      } else if (data.message && data.message.includes('Activation')) {
         setAuthMessage({
           type: 'info',
-          text: `📬 Verification code dispatched to ${email}! Please check your Gmail inbox.`,
+          text: `📬 Check your Gmail (${email})! Click 'Activate Form' in the email from FormSubmit once, then click Resend Code.`,
+        })
+      } else {
+        setAuthMessage({
+          type: 'success',
+          text: `📬 Verification code sent to your Gmail (${email})! Check your inbox.`,
         })
       }
+    } catch (err) {
+      console.warn('Email dispatch via FormSubmit:', err)
+      // Fallback to Web3Forms if configured
+      if (HAS_REAL_EMAIL_SERVICE) {
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `🍌 Banana Adventure Verification Code: ${code}`,
+            email: email,
+            message: `Your verification code is: ${code}`,
+          }),
+        }).catch((e) => console.error(e))
+      }
+      setAuthMessage({
+        type: 'info',
+        text: `📬 Verification code dispatched to ${email}! Please check your Gmail inbox.`,
+      })
     }
+  }
 
   const handleVerifyMfa = (enteredCode) => {
     if (!mfaData) return
@@ -716,8 +742,26 @@ function App() {
     // Populate email in form data so the user's email address is visibly shown on the login card
     setFormData((prev) => ({ ...prev, email }))
 
-    // Dispatches message to user's mail and triggers 2-step verification
-    sendMfaEmail(email, googleUser)
+    // If 2-Step Verification is enabled, send the 6-digit verification code to the registered email
+    if (enableMfa && email) {
+      sendMfaEmail(email, googleUser)
+      return
+    }
+
+    // Otherwise log the user directly into the game
+    setMascotMood('celebrating')
+    setShowConfetti(true)
+    triggerSound('correct')
+    playLoginSuccess(soundEnabled)
+    setAuthMessage({ type: 'success', text: `Welcome, ${googleUser.name}! Entering the Jungle... 🍌` })
+
+    setTimeout(() => {
+      persistSessionUser(googleUser)
+      setSessionUser(googleUser)
+      setIsLoggedIn(true)
+      setIsInstructionsOpen(true)
+      sessionStorage.setItem('banana_instructions_shown', 'true')
+    }, 650)
   }
 
   // Google OAuth Initialization
@@ -842,8 +886,9 @@ function App() {
       return
     }
 
-    if (enableMfa) {
-      sendMfaEmail(matchedUser.email || identity, matchedUser)
+    // If 2-Step Verification is enabled, send the 6-digit verification code to the registered email
+    if (enableMfa && matchedUser.email) {
+      sendMfaEmail(matchedUser.email, matchedUser)
       return
     }
 
@@ -864,66 +909,8 @@ function App() {
 
   const handleGoogleLogin = () => {
     triggerSound('click')
-
-    if (HAS_REAL_GOOGLE_CLIENT) {
-      // 1. Initialize tokenClient on-demand if not already created
-      if (!tokenClientRef.current && window.google?.accounts?.oauth2) {
-        try {
-          tokenClientRef.current = window.google.accounts.oauth2.initTokenClient({
-            client_id: GOOGLE_CLIENT_ID,
-            scope: 'email profile openid',
-            callback: async (tokenResponse) => {
-              if (tokenResponse.error) {
-                console.error('Google OAuth token error:', tokenResponse)
-                setAuthMessage({
-                  type: 'error',
-                  text: `Google error: ${tokenResponse.error_description || tokenResponse.error}. Check Authorized JavaScript origins in Google Cloud Console.`,
-                })
-                return
-              }
-              if (tokenResponse.access_token) {
-                try {
-                  const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                    headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
-                  })
-                  const profile = await res.json()
-                  if (profile.email) {
-                    handleGoogleSuccess({
-                      name: profile.name || profile.email.split('@')[0],
-                      email: profile.email,
-                      avatar: profile.picture,
-                    })
-                  }
-                } catch (err) {
-                  console.error('Error fetching Google profile:', err)
-                  setAuthMessage({ type: 'error', text: 'Failed to retrieve profile from Google.' })
-                }
-              }
-            },
-          })
-        } catch (e) {
-          console.warn('On-demand tokenClient init failed:', e)
-        }
-      }
-
-      // 2. Launch the official Google account chooser popup window
-      if (tokenClientRef.current) {
-        tokenClientRef.current.requestAccessToken({ prompt: 'select_account' })
-        return
-      }
-
-      // 3. Alternatively trigger Google One Tap
-      if (window.google?.accounts?.id) {
-        try {
-          window.google.accounts.id.prompt()
-          return
-        } catch (e) {
-          console.error('Google prompt error:', e)
-        }
-      }
-    }
-
-    // Fallback only if no Google client ID is configured
+    // Open the in-app Google account chooser (avoids external Google phone "Verify it's you" prompts;
+    // verification code is sent only to the registered email address via sendMfaEmail)
     setIsGoogleModalOpen(true)
   }
 
